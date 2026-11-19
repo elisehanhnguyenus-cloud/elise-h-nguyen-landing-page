@@ -7,6 +7,11 @@ tailwind.config.js
 assets/images/*.jpg
 assets/images/*.png
 
+# TAM AN 19/11/2026 — Tap chi: 3 bai con o cho dien "[DIEN: ...]".
+# Go an: xoa dong "blog/" duoi day, bo thuoc tinh hidden o muc #blog va link "Tap chi"
+# (index.html, privacy.html, work/*.html), mo lai 4 dong blog trong sitemap.xml.
+blog/
+
 # Tai lieu & ma nguon noi bo — KHONG duoc phuc vu cong khai
 gas-warehouse/
 kat_chatbot_training.md
