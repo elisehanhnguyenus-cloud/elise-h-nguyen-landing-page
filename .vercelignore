@@ -12,6 +12,11 @@ assets/images/*.png
 # (index.html, privacy.html, work/*.html), mo lai 4 dong blog trong sitemap.xml.
 blog/
 
+# TAM AN 19/11/2026 — Case study: 5 trang con o cho dien "[DIEN: ...]" (12 o moi trang).
+# Go an: xoa dong "work/" duoi day, bo thuoc tinh hidden o muc #portfolio, o link "Case study"
+# tren menu va o nut "Xem case study" (index.html, privacy.html), mo lai 5 dong work trong sitemap.xml.
+work/
+
 # Tai lieu & ma nguon noi bo — KHONG duoc phuc vu cong khai
 gas-warehouse/
 kat_chatbot_training.md

@@ -2,11 +2,13 @@
 <!-- ĐỔI KHI CÓ DOMAIN: thay web1-chi-one.vercel.app bằng domain mới -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://web1-chi-one.vercel.app/</loc><priority>1.0</priority></url>
+  <!-- TẠM ẨN 19/11/2026 (case study còn ô chờ điền):
   <url><loc>https://web1-chi-one.vercel.app/work/emperor-cruises</loc><priority>0.8</priority></url>
   <url><loc>https://web1-chi-one.vercel.app/work/lux-cruises-group</loc><priority>0.8</priority></url>
   <url><loc>https://web1-chi-one.vercel.app/work/diamond-bay-resort</loc><priority>0.8</priority></url>
   <url><loc>https://web1-chi-one.vercel.app/work/lazada</loc><priority>0.8</priority></url>
   <url><loc>https://web1-chi-one.vercel.app/work/selly</loc><priority>0.8</priority></url>
+  -->
   <!-- TẠM ẨN 19/11/2026 (bài còn ô chờ điền):
   <url><loc>https://web1-chi-one.vercel.app/blog/</loc><priority>0.7</priority></url>
   <url><loc>https://web1-chi-one.vercel.app/blog/tough-love-marketing</loc><priority>0.7</priority></url>
