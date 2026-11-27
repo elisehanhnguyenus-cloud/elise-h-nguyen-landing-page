@@ -405,7 +405,7 @@
       <div class="lg:pt-2">
         <p class="kicker mb-4">Liên hệ</p>
         <h2 class="font-serif text-4xl lg:text-5xl leading-tight mb-5">Bắt đầu một cuộc trò chuyện <em class="text-clay">nghiêm túc</em></h2>
-        <p class="text-ink/80 leading-8 text-[17px] mb-10 max-w-md">Mọi trao đổi tư vấn đều được giữ kín tuyệt đối. Gửi yêu cầu để đặt một buổi trao đổi riêng — bắt đầu từ sự thật của thương hiệu bạn.</p>
+        <p class="text-ink/80 leading-8 text-[17px] mb-10 max-w-md">Thông tin bạn chia sẻ chỉ dùng để Elise phản hồi và tư vấn cho bạn. Gửi yêu cầu để đặt một buổi trao đổi riêng — bắt đầu từ sự thật của thương hiệu bạn.</p>
         <ul class="space-y-6">
           <li class="flex items-center gap-5">
             <span class="w-10 h-10 bg-cream border border-line rounded-lg flex items-center justify-center shrink-0"><svg class="ic text-clay text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2Z"/></svg></span>
@@ -440,7 +440,7 @@
           <div class="grid md:grid-cols-2 gap-5">
             <div>
               <label for="email" class="block font-sans text-xs font-medium text-stone mb-1.5">Email *</label>
-              <input id="email" required class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition" type="email" autocomplete="email"/>
+              <input id="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Email dạng ten@domain.com" class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition" type="email" autocomplete="email"/>
             </div>
             <div>
               <label for="subject" class="block font-sans text-xs font-medium text-stone mb-1.5">Chủ đề</label>
@@ -455,7 +455,7 @@
           </div>
           <div>
             <label for="message" class="block font-sans text-xs font-medium text-stone mb-1.5">Nội dung *</label>
-            <textarea id="message" required rows="3" class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition resize-none"></textarea>
+            <textarea id="message" required rows="3" maxlength="5000" class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition resize-none"></textarea>
           </div>
           <div class="grid md:grid-cols-2 gap-5">
             <div>
@@ -463,7 +463,7 @@
               <input id="portfolioLink" type="url" placeholder="Drive / Portfolio…" class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition"/>
             </div>
             <div>
-              <span class="block font-sans text-xs font-medium text-stone mb-1.5">Tệp đính kèm (tùy chọn, ≤ 4MB)</span>
+              <span class="block font-sans text-xs font-medium text-stone mb-1.5">Tệp đính kèm (tùy chọn, ≤ 3MB)</span>
               <label class="relative flex items-center justify-center gap-2 w-full bg-paper border border-dashed border-line rounded-md px-4 py-3 text-sm text-stone cursor-pointer hover:border-clay/60 transition">
                 <input id="attachment" type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept=".pdf,.doc,.docx,.jpg,.png"/>
                 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>
@@ -519,7 +519,7 @@
       <p class="text-xs text-stone mb-7 leading-relaxed">Để Kat hỗ trợ bạn tốt nhất, bạn vui lòng để lại thông tin liên hệ nhé.</p>
       <form id="gate-form" class="w-full space-y-3">
         <input type="text" id="gate-name" placeholder="Họ và tên" class="w-full bg-cream border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60" required/>
-        <input type="email" id="gate-email" placeholder="Địa chỉ email" class="w-full bg-cream border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60" required/>
+        <input type="email" id="gate-email" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Email dạng ten@domain.com" placeholder="Địa chỉ email" class="w-full bg-cream border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60" required/>
         <button type="submit" class="btn-primary w-full !py-3 text-xs">Bắt đầu trò chuyện cùng Kat</button>
       </form>
       <p class="text-[10px] text-stone/70 mt-5">Thông tin của bạn được xử lý theo <a href="/privacy" class="underline">Chính sách bảo mật</a>.</p>
@@ -546,422 +546,7 @@
   </button>
 </div>
 
-<script>
-// ============================================================
-// TIỆN ÍCH CHUNG
-// ============================================================
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// Menu mobile
-(function () {
-  var toggle = document.getElementById('menu-toggle');
-  var menu = document.getElementById('mobile-menu');
-  var iconMenu = document.getElementById('icon-menu');
-  var iconClose = document.getElementById('icon-close');
-  function setOpen(open) {
-    menu.hidden = !open;
-    iconMenu.hidden = open;
-    iconClose.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-  }
-  toggle.addEventListener('click', function () { setOpen(menu.hidden); });
-  menu.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { setOpen(false); });
-  });
-})();
-
-// CTA sách → chọn sẵn chủ đề Publishing
-document.querySelectorAll('.js-book-cta').forEach(function (el) {
-  el.addEventListener('click', function () {
-    var s = document.getElementById('subject');
-    if (s) s.value = this.dataset.subject || 'Publishing & Editorial';
-  });
-});
-
-// ============================================================
-// GOOGLE SHEETS — Lead capture (qua /api/sheet; URL Apps Script nằm ở server)
-// ============================================================
-function newSessionId() { return 'session_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7); }
-let AI_CHAT_SESSION_ID = newSessionId();
-let _gateSheetSent = false;
-let _extractedLeadData = {};
-let _chatHistoryText = '';
-let _lastLeadSig = '';
-
-// Danh tính khách ở cửa sổ chat — hết hạn sau 30 ngày (máy dùng chung không gán nhầm người).
-const LEAD_TTL_MS = 30 * 24 * 60 * 60 * 1000;
-function getStoredLead() {
-  try {
-    const v = JSON.parse(localStorage.getItem('kat-lead') || 'null');
-    if (v && v.name && Date.now() - (v.at || 0) < LEAD_TTL_MS) return v;
-    localStorage.removeItem('kat-lead');
-  } catch (e) {}
-  return null;
-}
-function leadSignature(d) {
-  return JSON.stringify([d.name || '', d.email || '', d.phone || '', d.interest || '', d.intent_level || '']);
-}
-
-function processAIResponse(aiResponse, chatHistoryArray) {
-  const dataPattern = /\|\|LEAD_DATA:\s*(\{.*?\})\s*\|\|/;
-  let formattedHistory = '';
-  if (chatHistoryArray && chatHistoryArray.length > 0) {
-    var pairs = [];
-    for (var i = 0; i < chatHistoryArray.length; i++) {
-      var msg = chatHistoryArray[i];
-      var cleanContent = msg.content.replace(dataPattern, '').trim();
-      if (!cleanContent) continue;
-      var role = msg.role === 'user' ? 'Khách' : 'Kat';
-      var snippet = cleanContent.length > 400 ? cleanContent.substring(0, 400) + '…' : cleanContent;
-      pairs.push('[' + (i + 1) + '] ' + role + ': ' + snippet);
-    }
-    formattedHistory = '=== LỊCH SỬ CHAT [' + chatHistoryArray.length + ' tin] - ' + new Date().toLocaleString('vi-VN') + ' ===\n\n' + pairs.join('\n\n');
-  }
-  if (formattedHistory) _chatHistoryText = formattedHistory;
-
-  if (aiResponse.includes('||LEAD_DATA:')) {
-    const match = aiResponse.match(dataPattern);
-    if (match && match[1]) {
-      try {
-        const leadData = JSON.parse(match[1]);
-        if (leadData.name) _extractedLeadData.name = leadData.name;
-        if (leadData.phone) _extractedLeadData.phone = leadData.phone;
-        if (leadData.email) _extractedLeadData.email = leadData.email;
-        if (leadData.interest) _extractedLeadData.interest = leadData.interest;
-        if (leadData.intent_level) _extractedLeadData.intent_level = leadData.intent_level;
-        // Gửi ngay khi AI nhận ra thông tin MỚI (SĐT, nhu cầu, mức quan tâm); bỏ qua nếu trùng lần gửi trước.
-        const stored = getStoredLead() || {};
-        const row = {
-          name: _extractedLeadData.name || stored.name || '',
-          email: _extractedLeadData.email || stored.email || '',
-          phone: _extractedLeadData.phone || '',
-          interest: _extractedLeadData.interest || '',
-          intent_level: _extractedLeadData.intent_level || ''
-        };
-        const sig = leadSignature(row);
-        if (sig !== _lastLeadSig) { _lastLeadSig = sig; sendLeadToGoogleSheets(row, _chatHistoryText); }
-      } catch (error) { console.error('Lỗi parse JSON từ AI:', error); }
-    }
-    aiResponse = aiResponse.replace(dataPattern, '').trim();
-  }
-  return aiResponse;
-}
-
-async function sendLeadToGoogleSheets(leadData, chatHistoryText, extraFields) {
-  try {
-    var payloadObj = {
-      name: leadData.name || '', phone: leadData.phone || '', email: leadData.email || '',
-      company: (extraFields && extraFields.company) || '',
-      subject: (extraFields && extraFields.subject) || '',
-      source: String(window.location.href),
-      sessionId: AI_CHAT_SESSION_ID,
-      chatHistory: chatHistoryText || '',
-      portfolioLink: (extraFields && extraFields.portfolioLink) || '',
-      attachmentName: (extraFields && extraFields.attachmentName) || '',
-      timestamp: new Date().toLocaleString('vi-VN'),
-      interest: leadData.interest || (extraFields && extraFields.interest) || '',
-      intent_level: leadData.intent_level || (extraFields && extraFields.intent_level) || ''
-    };
-    var body = JSON.stringify(payloadObj);
-    // keepalive giúp lead kịp gửi khi khách rời trang; trình duyệt giới hạn body keepalive ~64KB.
-    var res = await fetch('/api/sheet', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: body.length < 30000 });
-    return res.ok;
-  } catch (err) { console.warn('Lỗi gửi Google Sheets:', err); return false; }
-}
-
-// ============================================================
-// CHATBOT
-// ============================================================
-(function () {
-  const refs = {
-    toggle: document.getElementById('chat-toggle'),
-    window: document.getElementById('chat-window'),
-    close: document.getElementById('close-chat'),
-    form: document.getElementById('chat-form'),
-    input: document.getElementById('chat-input'),
-    messages: document.getElementById('chat-messages'),
-    submit: document.getElementById('chat-submit'),
-    iconOpen: document.getElementById('chat-icon-open'),
-    iconClose: document.getElementById('chat-icon-close')
-  };
-  if (!refs.toggle || !refs.window) return;
-
-  let isOpen = false;
-  let chatHistory = [];
-  const gate = document.getElementById('chat-gate');
-  const gateForm = document.getElementById('gate-form');
-
-  function toggleChat() {
-    isOpen = !isOpen;
-    refs.window.classList.toggle('hidden', !isOpen);
-    refs.window.classList.toggle('flex', isOpen);
-    if (refs.iconOpen) { refs.iconOpen.hidden = isOpen; refs.iconClose.hidden = !isOpen; }
-    if (isOpen) {
-      const lead = getStoredLead();
-      if (!lead) { showGate(); return; }
-      if (!refs.messages.children.length) {
-        const b = addBubble('Chào mừng trở lại, **' + lead.name + '**! Kat có thể giúp gì cho Bạn hôm nay?', false);
-        b.insertAdjacentHTML('beforeend', '<div class="mt-2"><button type="button" data-chat-action="reset" class="text-[11px] text-stone underline underline-offset-2 hover:text-clay">Không phải bạn? Đổi thông tin</button></div>');
-      }
-      if (refs.input) refs.input.focus();
-    }
-  }
-
-  function showGate() {
-    if (!gate) return;
-    gate.classList.remove('hidden');
-    gate.classList.add('flex');
-  }
-
-  if (gateForm) {
-    gateForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = document.getElementById('gate-name').value.trim();
-      var email = document.getElementById('gate-email').value.trim();
-      try { localStorage.setItem('kat-lead', JSON.stringify({ name: name, email: email, at: Date.now() })); } catch (err) {}
-      if (gate) { gate.classList.add('hidden'); gate.classList.remove('flex'); }
-      if (!_gateSheetSent) {
-        _gateSheetSent = true;
-        _chatHistoryText = '[Bat dau phien] ' + new Date().toLocaleString('vi-VN') + ' — Khach ' + name + ' (' + email + ') vao phong tu van Kat.';
-        _lastLeadSig = leadSignature({ name: name, email: email });
-        setTimeout(function () { sendLeadToGoogleSheets({ name: name, phone: '', email: email }, _chatHistoryText); }, 50);
-      }
-      var welcomeMsg = 'Xin chào **' + name + '**! Em là Kat — Concierge Advisor của chị Elise.\n\nEm đã lưu thông tin liên hệ của anh/chị. Để em hỗ trợ tốt nhất, anh/chị đang cần tư vấn về lĩnh vực nào?'
-        + '\n\n[BTN:Chiến lược thương hiệu][BTN:AI Automation][BTN:Mentoring Cá nhân][BTN:Yêu cầu Call 1:1]';
-      setTimeout(function () { addBubble(welcomeMsg, false); }, 300);
-      if (refs.input) refs.input.focus();
-    });
-  }
-
-  refs.toggle.addEventListener('click', toggleChat);
-  if (refs.close) refs.close.addEventListener('click', toggleChat);
-
-  function escapeHtml(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
-  function formatContent(html) {
-    if (!html) return '';
-    html = escapeHtml(html);
-    html = html.replace(/\[SAVE_TO_NOTION:.*?\]/g, '');
-    html = html.replace(/\|\|LEAD_DATA:\s*\{.*?\}\s*\|\|/g, '');
-    // Nút: nhãn đã được escape ở trên nên an toàn trong thuộc tính; bỏ * và # để không lẫn với định dạng.
-    html = html.replace(/\[BTN:([^\]]*)\]/g, (match, label) => {
-      const l = label.replace(/[*#]/g, '').trim();
-      if (!l) return '';
-      const isAction = /Đặt lịch|Yêu cầu|Gửi yêu cầu|Tư vấn|Clarity|Contact/i.test(l);
-      const attr = isAction ? 'data-chat-action="calendar"' : `data-quick-reply="${l}"`;
-      return `<button type="button" ${attr} class="inline-block m-1 px-3.5 py-2 bg-paper border border-clay/30 text-clay rounded-md text-[10px] font-semibold uppercase tracking-wider hover:bg-clay hover:text-paper transition">${l}</button>`;
-    });
-    html = html.replace(/\[DETAILS:(.*?)\](.*?)\[\/DETAILS\]/gs, (match, title, content) => {
-      return `<details class="service-folder bg-clay/5 border border-clay/10 rounded-lg p-3 mb-4 cursor-pointer group"><summary class="font-semibold text-clay text-[11px] uppercase tracking-wider flex items-center justify-between list-none">${title.trim()}<svg class="ic group-open:rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="mt-3 text-sm leading-relaxed text-stone border-t border-clay/10 pt-3">${content.trim().replace(/\n/g, '<br>')}</div></details>`;
-    });
-    html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-clay">$1</strong>');
-    html = html.replace(/### (.*)/g, '<h4 class="font-semibold text-sm mt-4 mb-2 border-l-2 border-clay pl-3">$1</h4>');
-    html = html.replace(/^- (.*)/gm, '<div class="flex gap-2 mt-2 leading-relaxed"><span class="text-clay">●</span><span>$1</span></div>');
-    return html.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>');
-  }
-
-  function addBubble(text, isUser = false, isRaw = false) {
-    if (!refs.messages) return;
-    const wrap = document.createElement('div');
-    wrap.className = `flex items-end gap-2 ${isUser ? 'justify-end' : 'justify-start'} bubble-in mb-4`;
-    const b = document.createElement('div');
-    b.className = isUser
-      ? 'bg-clay text-paper p-4 rounded-xl rounded-tr-sm max-w-[85%] leading-relaxed text-sm'
-      : 'bg-paper p-4 rounded-xl rounded-tl-sm max-w-[85%] leading-relaxed text-sm border border-line';
-    b.innerHTML = isRaw ? text : formatContent(text);
-    wrap.appendChild(b);
-    refs.messages.appendChild(wrap);
-    refs.messages.scrollTop = refs.messages.scrollHeight;
-    return b;
-  }
-
-  async function processChat(text) {
-    if (!text || (refs.window && refs.window.querySelector('.typing-indicator'))) return;
-    addBubble(text, true);
-    chatHistory.push({ role: 'user', content: text });
-    const typingWrap = addBubble('<div class="typing-indicator flex gap-1"><span class="typing-dot"></span><span class="typing-dot" style="animation-delay:0.2s"></span><span class="typing-dot" style="animation-delay:0.4s"></span></div>', false, true);
-    let aiBubble = null;
-    let fullAiContent = '';
-    try {
-      const stored = getStoredLead();
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, history: chatHistory.slice(-20), lead: stored ? { name: stored.name } : {} })
-      });
-      if (!response.ok) throw new Error('Failed');
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const chunk = decoder.decode(value);
-        const lines = chunk.split('\n');
-        for (const line of lines) {
-          if (line.startsWith('data: ')) {
-            try {
-              const data = JSON.parse(line.slice(6));
-              if (data.content) {
-                if (!aiBubble) {
-                  if (typingWrap && typingWrap.parentElement) typingWrap.parentElement.remove();
-                  aiBubble = addBubble('', false, true);
-                }
-                fullAiContent += data.content;
-                aiBubble.innerHTML = formatContent(fullAiContent);
-                refs.messages.scrollTop = refs.messages.scrollHeight;
-              }
-            } catch (e) {}
-          }
-        }
-      }
-      chatHistory.push({ role: 'assistant', content: fullAiContent });
-      const cleanContent = processAIResponse(fullAiContent, chatHistory);
-      if (cleanContent !== fullAiContent && aiBubble) aiBubble.innerHTML = formatContent(cleanContent);
-    } catch (err) {
-      if (typingWrap && typingWrap.parentElement) typingWrap.parentElement.remove();
-      addBubble('Em gặp chút gián đoạn kết nối. Bạn vui lòng thử lại, hoặc gửi yêu cầu qua form Liên hệ bên dưới nhé.');
-    } finally {
-      if (refs.input) { refs.input.disabled = false; refs.input.focus(); }
-      if (refs.submit) refs.submit.disabled = false;
-    }
-  }
-
-  if (refs.form) {
-    refs.form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const msg = refs.input.value.trim();
-      if (msg) { refs.input.value = ''; processChat(msg); }
-    });
-  }
-
-  refs.window.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-chat-action],[data-quick-reply]');
-    if (!b) return;
-    if (b.dataset.chatAction) window.handleChatAction(b.dataset.chatAction);
-    else processChat(b.dataset.quickReply);
-  });
-
-  window.submitQuickReply = (text) => processChat(text);
-  window.handleChatAction = (type) => {
-    if (type === 'reset') {
-      try { localStorage.removeItem('kat-lead'); } catch (e) {}
-      chatHistory = [];
-      _extractedLeadData = {};
-      _chatHistoryText = '';
-      _lastLeadSig = '';
-      _gateSheetSent = false;
-      AI_CHAT_SESSION_ID = newSessionId();
-      refs.messages.innerHTML = '';
-      if (gateForm) gateForm.reset();
-      showGate();
-      return;
-    }
-    if (type === 'calendar') {
-      const contactEl = document.getElementById('contact');
-      if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
-      if (isOpen) toggleChat();
-    } else if (type === 'services') {
-      processChat('Tôi muốn tìm hiểu về các dịch vụ');
-    }
-  };
-
-  // ============================================================
-  // CONTACT FORM — gửi thật, báo trạng thái thật
-  // ============================================================
-  const contactForm = document.getElementById('leadForm');
-  const attachmentInp = document.getElementById('attachment');
-  const fileNameDisplay = document.getElementById('fileNameDisplay');
-  const MAX_FILE = 4 * 1024 * 1024;
-
-  if (attachmentInp && fileNameDisplay) {
-    attachmentInp.addEventListener('change', function () {
-      if (this.files && this.files.length > 0) {
-        if (this.files[0].size > MAX_FILE) {
-          fileNameDisplay.textContent = 'File vượt quá 4MB — vui lòng dùng link';
-          fileNameDisplay.classList.add('text-clay');
-          this.value = '';
-          return;
-        }
-        fileNameDisplay.textContent = this.files[0].name;
-        fileNameDisplay.classList.add('text-clay');
-      } else {
-        fileNameDisplay.textContent = 'PDF, DOCX, JPG, PNG';
-        fileNameDisplay.classList.remove('text-clay');
-      }
-    });
-  }
-
-  function readFileAsBase64(file) {
-    return new Promise(function (resolve, reject) {
-      var r = new FileReader();
-      r.onload = function () { resolve(String(r.result).split(',')[1] || ''); };
-      r.onerror = reject;
-      r.readAsDataURL(file);
-    });
-  }
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      var btn = document.getElementById('submitBtn');
-      var status = document.getElementById('formStatus');
-      if (!contactForm.reportValidity()) return;
-
-      var fullName = document.getElementById('fullName').value.trim();
-      var company = document.getElementById('company').value.trim();
-      var email = document.getElementById('email').value.trim();
-      var subject = document.getElementById('subject').value;
-      var message = document.getElementById('message').value.trim();
-      var portfolioLink = document.getElementById('portfolioLink').value.trim();
-      var file = (attachmentInp && attachmentInp.files && attachmentInp.files[0]) || null;
-
-      btn.disabled = true;
-      btn.textContent = 'Đang gửi…';
-      status.hidden = false;
-      status.className = 'mt-3 text-sm text-center font-sans text-stone';
-      status.textContent = 'Đang gửi thông tin…';
-
-      // 1) Google Sheets (kèm lịch sử chat nếu có) — fire and forget
-      var formDetails = '[Contact Form]\nTên: ' + fullName + '\nEmail: ' + email + '\nCông ty: ' + (company || 'N/A') + '\nChủ đề: ' + subject + '\nNội dung: ' + message;
-      var fullChatLog = (_chatHistoryText ? _chatHistoryText + '\n\n' : '') + formDetails;
-      sendLeadToGoogleSheets(
-        { name: fullName, phone: _extractedLeadData.phone || '', email: email, interest: _extractedLeadData.interest || '', intent_level: _extractedLeadData.intent_level || '' },
-        fullChatLog,
-        { company: company, subject: subject, portfolioLink: portfolioLink, attachmentName: file ? file.name : '' }
-      );
-
-      // 2) Notion qua /api/leads — chờ kết quả thật
-      try {
-        var attachment = null;
-        if (file) {
-          attachment = { name: file.name, contentType: file.type || 'application/octet-stream', data: await readFileAsBase64(file) };
-        }
-        var res = await fetch('/api/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fullName: fullName, company: company, email: email, subject: subject, message: message, portfolioLink: portfolioLink, attachment: attachment, website: (document.getElementById('hpWebsite') || {}).value || '' })
-        });
-        if (!res.ok) {
-          var errBody = null;
-          try { errBody = await res.json(); } catch (e2) {}
-          throw new Error((errBody && errBody.message) || 'leads failed');
-        }
-        status.className = 'mt-3 text-sm text-center font-sans text-clay font-medium';
-        status.textContent = 'Đã gửi thành công! Elise sẽ phản hồi bạn qua email trong 1–2 ngày làm việc.';
-        contactForm.reset();
-        if (fileNameDisplay) { fileNameDisplay.textContent = 'PDF, DOCX, JPG, PNG'; fileNameDisplay.classList.remove('text-clay'); }
-      } catch (err) {
-        status.className = 'mt-3 text-sm text-center font-sans text-red-700';
-        status.textContent = (err && err.message && err.message !== 'leads failed') ? err.message : 'Chưa gửi được. Bạn vui lòng thử lại, hoặc email trực tiếp: elisehanhnguyenus@gmail.com';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Gửi yêu cầu tư vấn';
-      }
-    });
-  }
-})();
-</script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/site.js"></script>
 </body>
 </html>

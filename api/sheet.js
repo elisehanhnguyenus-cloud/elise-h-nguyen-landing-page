@@ -19,6 +19,9 @@ const FIELDS = {
   chatHistory: 20000, portfolioLink: 500, attachmentName: 120, timestamp: 40, interest: 120, intent_level: 10,
 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Ô bắt đầu bằng = + - @ bị Google Sheets hiểu là công thức (HYPERLINK, IMPORTXML…).
+// Thêm dấu nháy đơn để Sheets coi là chữ thường (dấu nháy không hiển thị trong ô).
+const FORMULA_START = /^[=+\-@\t\r]/;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -35,16 +38,24 @@ export default async function handler(req, res) {
   const body = req.body && typeof req.body === 'object' ? req.body : {};
   const row = {};
   for (const [key, max] of Object.entries(FIELDS)) {
-    row[key] = typeof body[key] === 'string' ? body[key].trim().slice(0, max) : '';
+    const v = typeof body[key] === 'string' ? body[key].trim() : '';
+    // Lịch sử chat: giữ phần CUỐI (mới nhất, gồm cả nội dung form liên hệ) khi quá dài.
+    row[key] = key === 'chatHistory' ? v.slice(-max) : v.slice(0, max);
   }
   if (!EMAIL_RE.test(row.email) && row.phone.replace(/\D/g, '').length < 6) {
     return res.status(400).json({ success: false });
   }
+  row.intent_level = row.intent_level.toLowerCase();
   if (!['hot', 'warm', 'cold'].includes(row.intent_level)) row.intent_level = '';
+  if (row.portfolioLink && !/^https?:\/\/\S+$/i.test(row.portfolioLink)) row.portfolioLink = '';
+  for (const k of Object.keys(row)) {
+    if (FORMULA_START.test(row[k])) row[k] = "'" + row[k];
+  }
   if (process.env.GAS_TOKEN) row.token = process.env.GAS_TOKEN;
 
   try {
-    // Apps Script chạy doPost ngay ở request đầu rồi trả 302 tới trang kết quả — không cần theo redirect.
+    // Apps Script chạy doPost ngay ở request đầu rồi trả 302 tới trang kết quả
+    // (script.googleusercontent.com) — không cần theo redirect.
     const r = await fetch(GAS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -52,6 +63,18 @@ export default async function handler(req, res) {
       redirect: 'manual',
     });
     if (r.status >= 400) throw new Error(`gas_${r.status}`);
+    if (r.status >= 300) {
+      // Redirect sang nơi khác (vd. trang đăng nhập Google khi web app bị đổi quyền truy cập)
+      // nghĩa là doPost KHÔNG chạy → báo lỗi thay vì báo thành công giả.
+      const loc = r.headers.get('location') || '';
+      if (!loc.startsWith('https://script.googleusercontent.com/')) {
+        throw new Error(`gas_redirect_${r.status}_${loc.slice(0, 60)}`);
+      }
+    } else {
+      // 200 trực tiếp: thường là trang lỗi của Apps Script (hoặc doPost trả HTML) — ghi log để chủ web kiểm tra.
+      const text = await r.text().catch(() => '');
+      console.warn('Sheets relay: Apps Script trả 200 thay vì 302 — kiểm tra lại script:', text.slice(0, 200));
+    }
     return res.status(200).json({ success: true });
   } catch (error) {
     console.error('Sheets relay error:', error);

@@ -1,25 +1,28 @@
-# File nguon — chi dung khi phat trien, khong can tren server
-src/
-scripts/
-tailwind.config.js
+# ============================================================
+# ALLOWLIST: chi deploy nhung gi website can. Moi file khac — ke ca .env, file nhap,
+# tai lieu noi bo (README, kat_chatbot_training.md, gas-warehouse/...) — mac dinh KHONG duoc upload.
+# Them file/thu muc moi can len web: them mot dong "!/ten-file" ben duoi.
+# ============================================================
+/*
+!/index.html
+!/privacy.html
+!/favicon.png
+!/apple-touch-icon.png
+!/robots.txt
+!/sitemap.xml
+!/vercel.json
+!/package.json
+# Lockfile: Vercel cai dung phien ban da khoa (gom ban va bao mat) — file nay khong duoc phuc vu cong khai.
+!/package-lock.json
+!/api
+!/assets
 
 # Anh goc chua nen — ban dung tren web nam o assets/images/opt/
-assets/images/*.jpg
-assets/images/*.png
+/assets/images/*.jpg
+/assets/images/*.png
 
-# TAM AN 19/11/2026 — Tap chi: 3 bai con o cho dien "[DIEN: ...]".
-# Go an: xoa dong "blog/" duoi day, bo thuoc tinh hidden o muc #blog va link "Tap chi"
+# TAM AN 19/11/2026 — Tap chi (blog/) va Case study (work/): con o cho dien "[DIEN: ...]".
+# Go an Tap chi: them dong "!/blog" vao danh sach tren, bo thuoc tinh hidden o muc #blog va link "Tap chi"
 # (index.html, privacy.html, work/*.html), mo lai 4 dong blog trong sitemap.xml.
-blog/
-
-# TAM AN 19/11/2026 — Case study: 5 trang con o cho dien "[DIEN: ...]" (12 o moi trang).
-# Go an: xoa dong "work/" duoi day, bo thuoc tinh hidden o muc #portfolio, o link "Case study"
+# Go an Case study: them dong "!/work", bo thuoc tinh hidden o muc #portfolio, o link "Case study"
 # tren menu va o nut "Xem case study" (index.html, privacy.html), mo lai 5 dong work trong sitemap.xml.
-work/
-
-# Tai lieu & ma nguon noi bo — KHONG duoc phuc vu cong khai
-gas-warehouse/
-kat_chatbot_training.md
-README.md
-screenshot.png
-package-lock.json

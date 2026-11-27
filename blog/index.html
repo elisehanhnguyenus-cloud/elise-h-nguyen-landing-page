@@ -89,25 +89,6 @@
     </nav>
   </div>
 </footer>
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
-(function () {
-  var toggle = document.getElementById('menu-toggle');
-  var menu = document.getElementById('mobile-menu');
-  var iconMenu = document.getElementById('icon-menu');
-  var iconClose = document.getElementById('icon-close');
-  if (!toggle) return;
-  function setOpen(open) {
-    menu.hidden = !open;
-    iconMenu.hidden = open;
-    iconClose.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-  }
-  toggle.addEventListener('click', function () { setOpen(menu.hidden); });
-  menu.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { setOpen(false); });
-  });
-})();
-</script>
+<script src="/assets/js/common.js"></script>
 </body>
 </html>

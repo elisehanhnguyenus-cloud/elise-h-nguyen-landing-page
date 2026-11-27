@@ -8,6 +8,9 @@ export const config = {
 // - AI_API_KEY  (bắt buộc) — key của nhà cung cấp AI. KHÔNG BAO GIỜ hardcode key vào file này.
 // - AI_API_URL  (tùy chọn) — endpoint chat completions, mặc định như dưới.
 // - AI_MODEL    (tùy chọn) — tên model.
+// - AI_MAX_OUTPUT_TOKENS (tùy chọn) — trần token cho mỗi câu trả lời (gửi dạng max_completion_tokens).
+//   Để trống = không giới hạn. Nếu đặt, nên ≥ 1500 và thử trên Preview trước: đặt quá thấp sẽ cắt mất
+//   đoạn ||LEAD_DATA|| ở cuối câu trả lời (mất SĐT khách), model không hỗ trợ tham số này sẽ báo lỗi 400.
 // - ALLOWED_ORIGINS (tùy chọn) — danh sách host khác được phép gọi, cách nhau bằng dấu phẩy.
 const AI_API_URL = process.env.AI_API_URL || 'https://9router.vuhai.io.vn/v1/chat/completions';
 const AI_MODEL = process.env.AI_MODEL || 'ces-chatbot-gpt-5.4';
@@ -15,6 +18,7 @@ const AI_MODEL = process.env.AI_MODEL || 'ces-chatbot-gpt-5.4';
 const MAX_MESSAGE_CHARS = 2000;
 const MAX_HISTORY_MESSAGES = 20;
 const MAX_HISTORY_CHARS = 12000;
+const MAX_OUTPUT_TOKENS = parseInt(process.env.AI_MAX_OUTPUT_TOKENS || '', 10);
 const isRateLimited = rateLimiter('chat', 40, 10 * 60 * 1000);
 
 const json = (obj, status) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
@@ -40,15 +44,19 @@ export default async function handler(req) {
     if (typeof message !== 'string' || message.length === 0 || message.length > MAX_MESSAGE_CHARS) {
       return json({ error: 'Invalid message' }, 400);
     }
-    // Giữ các tin gần nhất trong giới hạn tổng ký tự.
+    // Giữ các tin gần nhất trong giới hạn tổng ký tự. Tin của khách cắt theo cùng giới hạn với `message`.
     let budget = MAX_HISTORY_CHARS;
     const safeHistory = (Array.isArray(history) ? history : [])
-      .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+      .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content)
       .slice(-MAX_HISTORY_MESSAGES)
-      .map((m) => ({ role: m.role, content: m.content.slice(0, 4000) }))
+      .map((m) => ({ role: m.role, content: m.content.slice(0, m.role === 'user' ? MAX_MESSAGE_CHARS : 4000) }))
       .reverse()
       .filter((m) => (budget -= m.content.length) >= 0)
       .reverse();
+    // Tin cuối phải là câu hỏi hiện tại của khách.
+    if (!safeHistory.length || safeHistory[safeHistory.length - 1].role !== 'user') {
+      safeHistory.push({ role: 'user', content: message });
+    }
 
     // Chỉ gửi tên gọi cho nhà cung cấp AI — email khách không cần cho việc tư vấn.
     const firstName = lead && typeof lead.name === 'string' ? lead.name.trim().split(/\s+/).pop().slice(0, 40) : '';
@@ -99,53 +107,87 @@ THÔNG TIN KHÁCH:${userInfo}`;
       ...safeHistory,
     ];
 
+    const payload = { model: AI_MODEL, messages, stream: true };
+    if (MAX_OUTPUT_TOKENS > 0) payload.max_completion_tokens = MAX_OUTPUT_TOKENS;
+
+    // Khách đóng trang / ngắt kết nối → hủy luôn request tới nhà cung cấp AI (không đốt token vô ích).
+    const upstream = new AbortController();
+    if (req.signal) req.signal.addEventListener('abort', () => upstream.abort());
+
     const response = await fetch(AI_API_URL, {
       method: 'POST',
+      signal: upstream.signal,
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({
-        model: AI_MODEL,
-        messages: messages,
-        stream: true,
-      }),
+      body: JSON.stringify(payload),
     });
 
     if (!response.ok) {
-      console.error('Upstream Error:', await response.text());
+      console.error('Upstream Error:', response.status, (await response.text()).slice(0, 500));
+      return json({ error: 'Upstream failed' }, 502);
+    }
+    // Trả JSON thay vì stream = thông báo lỗi của nhà cung cấp (sai model, hết quota…) → báo lỗi rõ ràng.
+    // Không đòi đúng "text/event-stream" vì một số relay đặt Content-Type khác cho stream.
+    if ((response.headers.get('content-type') || '').includes('application/json')) {
+      console.error('Upstream không trả stream:', (await response.text()).slice(0, 500));
       return json({ error: 'Upstream failed' }, 502);
     }
 
     const encoder = new TextEncoder();
     const decoder = new TextDecoder();
 
+    let closed = false; // trình duyệt đã ngắt hoặc stream đã đóng
     const stream = new ReadableStream({
       async start(controller) {
         const reader = response.body.getReader();
         let buffer = '';
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split('\n');
-          buffer = lines.pop();
-          for (const line of lines) {
-            if (line.trim() === 'data: [DONE]') continue;
-            if (line.startsWith('data: ')) {
-              try {
-                const data = JSON.parse(line.slice(6));
-                const content = data.choices[0]?.delta?.content || '';
-                if (content) {
-                  controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content })}\n\n`));
-                }
-              } catch (e) {
-                // Skip malformed chunks
-              }
-            }
+        let sent = 0;
+        const send = (obj) => {
+          if (closed) return;
+          try {
+            controller.enqueue(encoder.encode(`data: ${JSON.stringify(obj)}\n\n`));
+          } catch (e) {
+            // Trình duyệt đã ngắt → dừng đọc và hủy request AI.
+            closed = true;
+            upstream.abort();
           }
+        };
+        const handleLine = (line) => {
+          line = line.trim();
+          if (!line.startsWith('data:')) return;
+          const raw = line.slice(5).trim();
+          if (!raw || raw === '[DONE]') return;
+          let data;
+          try { data = JSON.parse(raw); } catch (e) { return; } // bỏ dòng hỏng
+          if (data.error) console.error('Upstream stream error:', JSON.stringify(data.error).slice(0, 300));
+          const content = data.choices?.[0]?.delta?.content || '';
+          if (content) { sent++; send({ content }); }
+        };
+        try {
+          while (!closed) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+            for (const line of lines) handleLine(line);
+          }
+          buffer += decoder.decode();
+          if (buffer) handleLine(buffer); // dòng cuối không có \n
+        } catch (e) {
+          if (!closed) console.error('Stream read error:', e && e.message);
         }
-        controller.close();
+        if (!sent && !closed) {
+          console.error('Upstream trả stream rỗng (không có nội dung).');
+          send({ error: 'empty' });
+        }
+        if (!closed) { closed = true; try { controller.close(); } catch (e) {} }
+      },
+      cancel() {
+        closed = true;
+        upstream.abort();
       },
     });
 
