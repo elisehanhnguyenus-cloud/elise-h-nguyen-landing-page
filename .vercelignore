@@ -16,13 +16,17 @@
 !/package-lock.json
 !/api
 !/assets
+# Trang Tin tuc (tin-tuc/index.html + moi so tin) — mo 11/12/2026
+!/tin-tuc
 
 # Anh goc chua nen — ban dung tren web nam o assets/images/opt/
 /assets/images/*.jpg
 /assets/images/*.png
 
 # TAM AN 19/11/2026 — Tap chi (blog/) va Case study (work/): con o cho dien "[DIEN: ...]".
-# Go an Tap chi: them dong "!/blog" vao danh sach tren, bo thuoc tinh hidden o muc #blog va link "Tap chi"
-# (index.html, privacy.html, work/*.html), mo lai 4 dong blog trong sitemap.xml.
-# Go an Case study: them dong "!/work", bo thuoc tinh hidden o muc #portfolio, o link "Case study"
-# tren menu va o nut "Xem case study" (index.html, privacy.html), mo lai 5 dong work trong sitemap.xml.
+# Tu giao dien v3 (11/12/2026) trang chu va privacy.html KHONG con muc #blog hay link toi blog/ va work/;
+# muc "Du an tieu bieu" (#portfolio) tren trang chu la 3 the gioi thieu, khong dan toi work/;
+# blog/*.html va work/*.html van mang khung giao dien truoc do (menu, chan trang cu).
+# Go an Tap chi: them dong "!/blog", dung lai khung trang theo tin-tuc/, them link tren menu, mo 4 dong blog trong sitemap.xml.
+# Go an Case study: them dong "!/work", dung lai khung trang, them muc Case study vao index.html
+# (cho da danh dau sau muc trich dan), mo 5 dong work trong sitemap.xml.

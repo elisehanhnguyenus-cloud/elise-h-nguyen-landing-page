@@ -3,71 +3,103 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   [hidden] { display: none !important; }
-  /* Thân bài dùng Lora (serif ấm, đầy đủ tiếng Việt) — chất tạp chí, không "cứng" */
-  body { @apply bg-paper text-ink antialiased; font-family: 'Lora', Georgia, serif; }
-  input, select, textarea, button { font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
-  ::selection { background-color: #B5502E; color: #FBF8F2; }
+  /* Thân bài: Be Vietnam Pro 400, 16px trở lên — không dùng nét mảnh 300 (khó đọc trên nền ngà). */
+  body { @apply bg-paper text-ink antialiased font-sans; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background-color: #C05C3F; color: #FCF9F4; }
+  :focus-visible { outline: 2px solid #C05C3F; outline-offset: 3px; border-radius: 4px; }
 }
 
 @layer components {
-  /* Nhãn nhỏ viết hoa — dùng tiết chế */
-  .kicker { @apply font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-clay; }
+  /* Nhãn nhỏ viết hoa — mỗi mục tối đa một nhãn */
+  .kicker { @apply font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-bronze; }
+  /* Nhãn có vạch dẫn (kiểu bản cũ) */
+  .kicker-line { @apply inline-flex items-center gap-4; }
+  .kicker-line::before { content: ''; @apply block h-px w-12 bg-bronze; }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-clay text-paper px-8 py-3.5 rounded-md
-           font-sans text-sm font-medium tracking-wide transition-colors hover:bg-clay-deep;
+    @apply inline-flex items-center justify-center gap-2 bg-clay text-white px-8 py-4 rounded-xl
+           font-sans text-[13px] font-semibold uppercase tracking-[0.12em]
+           shadow-lg shadow-clay/20 transition-colors hover:bg-clay-deep;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-paper px-8 py-4 rounded-xl
+           font-sans text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-bronze;
   }
   .btn-ghost {
-    @apply inline-flex items-center gap-2 font-sans text-sm font-medium text-ink/70
-           hover:text-clay transition-colors;
+    @apply inline-flex items-center gap-2 font-sans text-[13px] font-medium uppercase tracking-[0.12em]
+           text-stone hover:text-clay transition-colors;
   }
 
-  .nav-link { @apply font-sans text-sm text-ink/70 hover:text-clay transition-colors; }
+  .nav-link { @apply font-sans text-[13px] font-medium uppercase tracking-[0.06em] text-stone hover:text-bronze transition-colors; }
 
-  /* Ô đánh dấu nội dung chị cần điền */
+  /* Tiêu đề mục + vạch dưới (bản cũ) */
+  .section-title { @apply font-serif text-4xl md:text-5xl leading-tight text-ink; }
+  .rule { @apply block h-1 w-24 bg-bronze rounded-full; }
+
+  /* Thẻ nội dung bo tròn (bản cũ) */
+  .card { @apply bg-paper border border-line rounded-2xl; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-clay/40 hover:shadow-[0_18px_36px_-18px_rgba(192,92,63,0.25)]; }
+
+  .field {
+    @apply w-full bg-paper border border-line rounded-xl px-4 py-3 text-[15px] text-ink
+           placeholder:text-stone/50 focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition;
+  }
+  .field-label { @apply block font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-stone mb-2; }
+
+  /* Ô đánh dấu nội dung chị cần điền (trang con đang ẩn) */
   .fill {
     @apply bg-amber-100 text-amber-900 rounded px-1.5 py-0.5 text-[0.95em];
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
 
-  .prose-body p { @apply text-[17px] leading-8 text-ink/80 mb-6; }
+  /* Thân bài viết dài: trang tin, chính sách */
+  .prose-body p { @apply text-[17px] leading-8 text-ink/85 mb-6; }
   .prose-body h2 { @apply font-serif text-3xl mt-12 mb-5; }
-  .prose-body ul { @apply space-y-3 mb-6 text-[17px] leading-7 text-ink/80 list-disc pl-6; }
+  .prose-body ul { @apply space-y-3 mb-6 text-[17px] leading-7 text-ink/85 list-disc pl-6; }
+  .prose-body a { @apply text-clay underline underline-offset-4 hover:text-clay-deep; }
   .prose-body blockquote { @apply border-l-2 border-clay pl-6 my-10 font-serif text-2xl italic leading-relaxed text-ink; }
 }
 
 /* Inline SVG icons */
 .ic { width: 1.1em; height: 1.1em; display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
 
-/* ============================================================
-   BREATHING TEXT — cảm hứng từ fancycomponents.dev/breathing-text
-   Bản CSS thuần: chữ serif "thở" bằng trục weight của variable font
-   (Playfair Display), chữ ký script "thở" bằng scale rất nhẹ.
-   ============================================================ */
-@keyframes breathe-wght {
-  0%, 100% { font-variation-settings: 'wght' 450; }
-  50%      { font-variation-settings: 'wght' 800; }
-}
-.breathe { animation: breathe-wght 5s ease-in-out infinite; }
+/* Nền mở đầu: chuyển màu ngà → be ấm (bản cũ) */
+.hero-wash { background: linear-gradient(135deg, #fdfcfb 0%, #f3e7dc 55%, #e7d5c6 100%); }
 
+/* Ảnh ở mục "Triết lý" (hiệu ứng bản cũ): đen trắng, rê chuột thì lên màu và phóng nhẹ.
+   Chỉ áp cho máy có chuột; điện thoại không rê chuột được nên luôn hiện ảnh màu. */
+.anh-hover { transition: filter .7s ease, transform .7s ease; }
+@media (hover: hover) {
+  .anh-hover { filter: grayscale(1); }
+  .anh-hover:hover { filter: grayscale(0); transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anh-hover, .anh-hover:hover { transition: none; transform: none; }
+}
+
+/* Giữ lại cho các trang con đang ẩn (blog/, work/) */
 @keyframes breathe-soft {
   0%, 100% { transform: scale(1); opacity: .92; }
   50%      { transform: scale(1.03); opacity: 1; }
 }
+.breathe { font-style: italic; }
 .breathe-script { display: inline-block; transform-origin: center; animation: breathe-soft 5s ease-in-out infinite; }
-
 @media (prefers-reduced-motion: reduce) {
-  .breathe, .breathe-script { animation: none; }
+  html { scroll-behavior: auto; }
+  .breathe-script { animation: none; }
+  .card-hover { transition: none; }
 }
 
 /* Chatbot */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 @keyframes typingPulse { 0%, 100% { opacity: .3; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
-.typing-dot { animation: typingPulse .8s infinite; display: inline-block; width: 4px; height: 4px; background: #B5502E; border-radius: 50%; margin: 0 1.5px; }
+.typing-dot { animation: typingPulse .8s infinite; display: inline-block; width: 4px; height: 4px; background: #C05C3F; border-radius: 50%; margin: 0 1.5px; }
 .bubble-in { animation: bubbleIn .35s cubic-bezier(.175,.885,.32,1.275) forwards; }
 @keyframes bubbleIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .service-folder summary::-webkit-details-marker { display: none; }

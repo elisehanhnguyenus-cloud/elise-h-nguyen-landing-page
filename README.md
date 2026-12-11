@@ -24,10 +24,9 @@ scripts/              Script tối ưu ảnh
 
 | Tên | Bắt buộc | Ghi chú |
 |---|---|---|
-| `AI_API_KEY` | ✅ | Key AI cho chatbot Kat. **Không bao giờ hardcode vào code.** |
-| `AI_API_URL` | — | Endpoint chat completions (có mặc định) |
-| `AI_MODEL` | — | Tên model (có mặc định) |
-| `AI_MAX_OUTPUT_TOKENS` | — | Trần token mỗi câu trả lời của Kat (gửi dạng `max_completion_tokens`). Để trống = không giới hạn. Nếu đặt nên ≥ 1500 và thử trên Preview trước: thấp quá sẽ cắt mất đoạn `LEAD_DATA` cuối câu trả lời (mất SĐT khách) |
+| `ANTHROPIC_API_KEY` | ✅ | Khoá Claude Console của Elise cho chatbot Kat (từ 11/12/2026 Kat gọi thẳng Claude, không qua máy chủ trung gian). **Không bao giờ hardcode vào code.** Biến `AI_API_KEY` của bản cũ không còn được đọc |
+| `CLAUDE_MODEL` | — | Đổi model mà không sửa mã, ví dụ `claude-sonnet-5-5`. Mặc định `claude-haiku-5-5` |
+| `AI_MAX_OUTPUT_TOKENS` | — | Trần token mỗi câu trả lời của Kat, tính cả phần model suy nghĩ. Mặc định 4000. Giá trị dưới 1500 bị bỏ qua vì sẽ cắt mất đoạn `LEAD_DATA` cuối câu trả lời (mất SĐT khách) |
 | `NOTION_SECRET` | ✅ | Token Notion integration cho lead |
 | `BLOB_READ_WRITE_TOKEN` | — | Vercel Blob, để upload file đính kèm từ form (tối đa 3MB — giới hạn body 4.5MB của Vercel). Thiếu biến này thì lead vẫn vào Notion, kèm ghi chú "chưa lưu được tệp", và khách được nhắc gửi tệp qua email |
 | `NOTION_DATABASE_ID` | — | Database lead trong Notion (có giá trị mặc định) |

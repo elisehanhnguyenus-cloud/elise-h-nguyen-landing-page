@@ -1,25 +1,32 @@
+import Anthropic from '@anthropic-ai/sdk';
 import { isAllowedOrigin, rateLimiter, firstForwardedIp } from './_guard.js';
 
 export const config = {
   runtime: 'edge',
 };
 
+// Kat gọi thẳng Claude (Anthropic) bằng tài khoản Claude Console riêng của Elise — từ 11/12/2026
+// không còn đi qua máy chủ trung gian nào.
+//
 // Cấu hình qua biến môi trường Vercel (Project Settings → Environment Variables):
-// - AI_API_KEY  (bắt buộc) — key của nhà cung cấp AI. KHÔNG BAO GIỜ hardcode key vào file này.
-// - AI_API_URL  (tùy chọn) — endpoint chat completions, mặc định như dưới.
-// - AI_MODEL    (tùy chọn) — tên model.
-// - AI_MAX_OUTPUT_TOKENS (tùy chọn) — trần token cho mỗi câu trả lời (gửi dạng max_completion_tokens).
-//   Để trống = không giới hạn. Nếu đặt, nên ≥ 1500 và thử trên Preview trước: đặt quá thấp sẽ cắt mất
-//   đoạn ||LEAD_DATA|| ở cuối câu trả lời (mất SĐT khách), model không hỗ trợ tham số này sẽ báo lỗi 400.
+// - ANTHROPIC_API_KEY (bắt buộc) — khoá tạo ở Claude Console. KHÔNG BAO GIỜ hardcode khoá vào file này.
+//   Cố ý KHÔNG đọc biến AI_API_KEY của bản cũ: khoá của nhà cung cấp cũ không bao giờ bị gửi nhầm sang Claude.
+// - CLAUDE_MODEL (tùy chọn) — đổi model mà không sửa mã, ví dụ "claude-sonnet-5-5". Mặc định Haiku 5.5 (Elise chọn 11/12/2026).
+// - AI_MAX_OUTPUT_TOKENS (tùy chọn) — trần token cho mỗi câu trả lời, tính cả phần model suy nghĩ.
+//   Mặc định 4000: đây là API công khai nên cần trần để một lượt hỏi không đốt quá nhiều tiền.
+//   Giá trị dưới 1500 bị bỏ qua vì sẽ cắt mất đoạn ||LEAD_DATA|| ở cuối câu trả lời (mất SĐT khách).
 // - ALLOWED_ORIGINS (tùy chọn) — danh sách host khác được phép gọi, cách nhau bằng dấu phẩy.
-const AI_API_URL = process.env.AI_API_URL || 'https://9router.vuhai.io.vn/v1/chat/completions';
-const AI_MODEL = process.env.AI_MODEL || 'ces-chatbot-gpt-5.4';
+const MODEL = process.env.CLAUDE_MODEL || 'claude-haiku-5-5';
 
 const MAX_MESSAGE_CHARS = 2000;
 const MAX_HISTORY_MESSAGES = 20;
 const MAX_HISTORY_CHARS = 12000;
-const MAX_OUTPUT_TOKENS = parseInt(process.env.AI_MAX_OUTPUT_TOKENS || '', 10);
+const envMaxTokens = parseInt(process.env.AI_MAX_OUTPUT_TOKENS || '', 10);
+const MAX_OUTPUT_TOKENS = envMaxTokens >= 1500 ? envMaxTokens : 4000;
 const isRateLimited = rateLimiter('chat', 40, 10 * 60 * 1000);
+
+// Câu Kat nói khi lớp an toàn của Claude từ chối trả lời (stop_reason "refusal") mà chưa có chữ nào gửi ra.
+const REFUSAL_REPLY = 'Kat xin phép không trả lời nội dung này. Nếu Bạn muốn trao đổi thêm, hãy để lại câu hỏi qua Form để Elise phản hồi trực tiếp nhé. [BTN:Gửi yêu cầu chi tiết]';
 
 const json = (obj, status) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -32,11 +39,12 @@ export default async function handler(req) {
   const ip = firstForwardedIp(req.headers.get('x-forwarded-for')) || req.headers.get('x-real-ip') || 'unknown';
   if (isRateLimited(ip)) return json({ error: 'Too many requests' }, 429);
 
-  const apiKey = process.env.AI_API_KEY;
-  if (!apiKey) {
-    console.error('AI_API_KEY chưa được cấu hình trên Vercel.');
+  if (!process.env.ANTHROPIC_API_KEY) {
+    console.error('ANTHROPIC_API_KEY chưa được cấu hình trên Vercel.');
     return json({ error: 'Chat unavailable' }, 503);
   }
+  // Không truyền khoá vào đây: thư viện tự đọc ANTHROPIC_API_KEY từ môi trường.
+  const client = new Anthropic();
 
   try {
     const { message, history, lead } = await req.json();
@@ -53,6 +61,8 @@ export default async function handler(req) {
       .reverse()
       .filter((m) => (budget -= m.content.length) >= 0)
       .reverse();
+    // Claude đòi tin đầu tiên là của khách: bỏ các câu của Kat còn sót ở đầu sau khi cắt lịch sử.
+    while (safeHistory.length && safeHistory[0].role !== 'user') safeHistory.shift();
     // Tin cuối phải là câu hỏi hiện tại của khách.
     if (!safeHistory.length || safeHistory[safeHistory.length - 1].role !== 'user') {
       safeHistory.push({ role: 'user', content: message });
@@ -60,8 +70,9 @@ export default async function handler(req) {
 
     // Chỉ gửi tên gọi cho nhà cung cấp AI — email khách không cần cho việc tư vấn.
     const firstName = lead && typeof lead.name === 'string' ? lead.name.trim().split(/\s+/).pop().slice(0, 40) : '';
-    const userInfo = firstName ? `\nTÊN GỌI KHÁCH: ${firstName}` : '';
 
+    // Phần lời dặn này giống hệt nhau ở mọi lượt, mọi khách → đặt trước và đánh dấu cache;
+    // tên gọi của khách (thay đổi theo người) nằm ở khối riêng phía sau để không làm hỏng cache.
     const systemPrompt = `BẠN LÀ KAT - TRỢ LÝ CONCIERGE ADVISOR của Elise Hạnh Nguyễn.
 DNA: Sang trọng, thâm thúy, xưng "Kat" gọi "Bạn". Tư duy "Less is More" - ngắn gọn nhưng sắc sảo.
 
@@ -98,52 +109,55 @@ Trong quá trình trò chuyện, nếu bạn phát hiện người dùng cung c�
 - Trả về JSON trên 1 dòng duy nhất ở cuối câu trả lời. TUYỆT ĐỐI KHÔNG đề cập đoạn mã này với người dùng.
 
 LỜI KẾT THÚC PHIÊN (khi khách nói "cảm ơn", "tạm biệt" hoặc không còn câu hỏi):
-"Cảm ơn Bạn đã dành thời gian chia sẻ! Kat đã lưu đầy đủ thông tin của Bạn. Chị Elise sẽ chủ động phản hồi qua email trong 1-2 ngày làm việc. Nếu cần gấp, Bạn có thể email trực tiếp: elisehanhnguyenus@gmail.com. Hẹn gặp lại Bạn!"
+"Cảm ơn Bạn đã dành thời gian chia sẻ! Kat đã lưu đầy đủ thông tin của Bạn. Chị Elise sẽ chủ động phản hồi qua email trong 1-2 ngày làm việc. Nếu cần gấp, Bạn có thể email trực tiếp: elisehanhnguyenus@gmail.com. Hẹn gặp lại Bạn!"`;
 
-THÔNG TIN KHÁCH:${userInfo}`;
+    const system = [{ type: 'text', text: systemPrompt, cache_control: { type: 'ephemeral' } }];
+    if (firstName) system.push({ type: 'text', text: `THÔNG TIN KHÁCH:\nTÊN GỌI KHÁCH: ${firstName}` });
 
-    const messages = [
-      { role: 'system', content: systemPrompt },
-      ...safeHistory,
-    ];
-
-    const payload = { model: AI_MODEL, messages, stream: true };
-    if (MAX_OUTPUT_TOKENS > 0) payload.max_completion_tokens = MAX_OUTPUT_TOKENS;
-
-    // Khách đóng trang / ngắt kết nối → hủy luôn request tới nhà cung cấp AI (không đốt token vô ích).
+    // Khách đóng trang / ngắt kết nối → hủy luôn request tới Claude (không đốt token vô ích).
     const upstream = new AbortController();
     if (req.signal) req.signal.addEventListener('abort', () => upstream.abort());
 
-    const response = await fetch(AI_API_URL, {
-      method: 'POST',
-      signal: upstream.signal,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify(payload),
-    });
-
-    if (!response.ok) {
-      console.error('Upstream Error:', response.status, (await response.text()).slice(0, 500));
-      return json({ error: 'Upstream failed' }, 502);
-    }
-    // Trả JSON thay vì stream = thông báo lỗi của nhà cung cấp (sai model, hết quota…) → báo lỗi rõ ràng.
-    // Không đòi đúng "text/event-stream" vì một số relay đặt Content-Type khác cho stream.
-    if ((response.headers.get('content-type') || '').includes('application/json')) {
-      console.error('Upstream không trả stream:', (await response.text()).slice(0, 500));
+    // create({ stream: true }) chờ Claude nhận request rồi mới trả về luồng sự kiện, nên lỗi khoá sai,
+    // hết tiền, sai tên model… ném ra ngay ở đây — trước khi trình duyệt nhận được chữ nào.
+    let events;
+    try {
+      events = await client.messages.create({
+        model: MODEL,
+        max_tokens: MAX_OUTPUT_TOKENS,
+        // Chat ngắn, cần nhanh: mức suy nghĩ thấp nhất (model tự bỏ qua bước suy nghĩ với câu hỏi đơn giản).
+        output_config: { effort: 'low' },
+        system,
+        messages: safeHistory,
+        stream: true,
+      }, { signal: upstream.signal });
+    } catch (err) {
+      if (upstream.signal.aborted) return json({ error: 'Client closed' }, 499);
+      if (err instanceof Anthropic.AuthenticationError) {
+        console.error('Claude từ chối khoá (401): kiểm tra ANTHROPIC_API_KEY trên Vercel.');
+      } else if (err instanceof Anthropic.PermissionDeniedError) {
+        console.error('Khoá Claude không được dùng model này (403):', err.message);
+      } else if (err instanceof Anthropic.RateLimitError) {
+        console.error('Claude báo quá giới hạn tần suất (429).');
+        return json({ error: 'Too many requests' }, 429);
+      } else if (err instanceof Anthropic.BadRequestError) {
+        // Gồm cả trường hợp tài khoản Claude Console hết tiền nạp trước.
+        console.error('Claude từ chối request (400):', err.message);
+      } else if (err instanceof Anthropic.APIError) {
+        console.error('Lỗi từ Claude:', err.status, err.message);
+      } else {
+        throw err;
+      }
       return json({ error: 'Upstream failed' }, 502);
     }
 
     const encoder = new TextEncoder();
-    const decoder = new TextDecoder();
 
     let closed = false; // trình duyệt đã ngắt hoặc stream đã đóng
     const stream = new ReadableStream({
       async start(controller) {
-        const reader = response.body.getReader();
-        let buffer = '';
         let sent = 0;
+        let stopReason = null;
         const send = (obj) => {
           if (closed) return;
           try {
@@ -154,33 +168,27 @@ THÔNG TIN KHÁCH:${userInfo}`;
             upstream.abort();
           }
         };
-        const handleLine = (line) => {
-          line = line.trim();
-          if (!line.startsWith('data:')) return;
-          const raw = line.slice(5).trim();
-          if (!raw || raw === '[DONE]') return;
-          let data;
-          try { data = JSON.parse(raw); } catch (e) { return; } // bỏ dòng hỏng
-          if (data.error) console.error('Upstream stream error:', JSON.stringify(data.error).slice(0, 300));
-          const content = data.choices?.[0]?.delta?.content || '';
-          if (content) { sent++; send({ content }); }
-        };
         try {
-          while (!closed) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            buffer += decoder.decode(value, { stream: true });
-            const lines = buffer.split('\n');
-            buffer = lines.pop();
-            for (const line of lines) handleLine(line);
+          for await (const event of events) {
+            if (closed) break;
+            // Chỉ chuyển phần chữ trả lời cho khách; khối "thinking" (nếu có) không gửi ra ngoài.
+            if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
+              if (event.delta.text) { sent++; send({ content: event.delta.text }); }
+            } else if (event.type === 'message_delta' && event.delta.stop_reason) {
+              stopReason = event.delta.stop_reason;
+            }
           }
-          buffer += decoder.decode();
-          if (buffer) handleLine(buffer); // dòng cuối không có \n
         } catch (e) {
           if (!closed) console.error('Stream read error:', e && e.message);
         }
+        if (stopReason === 'refusal') {
+          console.error('Claude từ chối trả lời (stop_reason refusal).');
+          if (!sent) { sent++; send({ content: REFUSAL_REPLY }); }
+        } else if (stopReason === 'max_tokens') {
+          console.error('Câu trả lời chạm trần AI_MAX_OUTPUT_TOKENS — có thể mất đoạn LEAD_DATA ở cuối.');
+        }
         if (!sent && !closed) {
-          console.error('Upstream trả stream rỗng (không có nội dung).');
+          console.error('Claude trả stream rỗng (không có nội dung).');
           send({ error: 'empty' });
         }
         if (!closed) { closed = true; try { controller.close(); } catch (e) {} }

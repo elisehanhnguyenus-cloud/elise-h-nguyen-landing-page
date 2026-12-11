@@ -2,6 +2,8 @@
 <!-- ĐỔI KHI CÓ DOMAIN: thay web1-chi-one.vercel.app bằng domain mới -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://web1-chi-one.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://web1-chi-one.vercel.app/tin-tuc/</loc><priority>0.8</priority></url>
+  <url><loc>https://web1-chi-one.vercel.app/tin-tuc/tin-tuan-2026-12-11</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <!-- TẠM ẨN 19/11/2026 (case study còn ô chờ điền):
   <url><loc>https://web1-chi-one.vercel.app/work/emperor-cruises</loc><priority>0.8</priority></url>
   <url><loc>https://web1-chi-one.vercel.app/work/lux-cruises-group</loc><priority>0.8</priority></url>

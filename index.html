@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Elise Hạnh Nguyễn — Nữ Quân Sư · Chiến lược thương hiệu, Copywriting & AI</title>
-<meta name="description" content="Elise Hạnh Nguyễn — Nữ Quân Sư. 15+ năm kinh nghiệm truyền thông & chiến lược thương hiệu: Copywriting, Marcom/PR và AI cho doanh nghiệp Việt vươn ra toàn cầu. Raw truth, Real Craft. Built to last."/>
+<meta name="description" content="Elise Hạnh Nguyễn — Nữ Quân Sư. 15+ năm kinh nghiệm truyền thông & chiến lược thương hiệu: Copywriting, Marcom/PR và AI cho doanh nghiệp Việt vươn ra toàn cầu."/>
 
 <!-- ĐỔI KHI CÓ DOMAIN: thay toàn bộ web1-chi-one.vercel.app bằng domain mới (canonical, og:url, og:image, sitemap.xml, robots.txt) -->
 <link rel="canonical" href="https://web1-chi-one.vercel.app/"/>
@@ -22,9 +22,10 @@
 <link rel="icon" type="image/png" href="/favicon.png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 
-<!-- Font self-host (vietnamese + latin) — không phụ thuộc Google Fonts -->
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/great-vibes-normal-400-vietnamese.woff2" crossorigin/>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/great-vibes-normal-400-latin.woff2" crossorigin/>
+<!-- Font tự lưu trên website (đủ dấu tiếng Việt) — không gọi Google Fonts -->
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/noto-serif-latin-wght-normal.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/noto-serif-vietnamese-wght-normal.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dancing-script-latin-700-normal.woff2" crossorigin/>
 <link rel="stylesheet" href="/assets/css/fonts.css"/>
 <link rel="stylesheet" href="/assets/css/styles.css"/>
 <link rel="preload" as="image" href="/assets/images/opt/elise_hero_main.webp" type="image/webp"/>
@@ -54,397 +55,484 @@
 
 <!-- ===== NAV ===== -->
 <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur border-b border-line/60">
-  <div class="max-w-site mx-auto px-6 lg:px-8 flex items-center justify-between h-16">
+  <div class="max-w-site mx-auto px-6 lg:px-8 flex items-center justify-between h-[4.5rem]">
     <a href="/" class="flex items-center gap-3">
-      <img src="/assets/images/opt/logo.png" alt="Logo Elise Hạnh Nguyễn" class="h-9 w-9 object-contain"/>
-      <span class="font-serif font-semibold tracking-tight text-ink">Elise H. Nguyễn</span>
+      <img src="/assets/images/opt/logo.png" alt="" class="h-11 w-11 object-contain" width="44" height="44"/>
+      <span class="font-serif font-bold text-lg tracking-tight text-bronze">ELISE H. NGUYỄN</span>
     </a>
-    <nav class="hidden md:flex items-center gap-8" aria-label="Điều hướng chính">
+    <nav class="hidden lg:flex items-center gap-7 xl:gap-10" aria-label="Điều hướng chính">
       <a class="nav-link" href="/#about">Về Elise</a>
       <a class="nav-link" href="/#services">Chuyên môn</a>
-      <a class="nav-link" href="/#portfolio" hidden>Case study</a>
+      <a class="nav-link" href="/#portfolio">Dự án</a>
       <a class="nav-link" href="/#books">Sách</a>
-      <a class="nav-link" href="/#blog" hidden>Tạp chí</a>
-      <a class="btn-primary !px-5 !py-2 text-xs" href="/#contact">Liên hệ</a>
+      <a class="nav-link" href="/#partners">Đối tác</a>
+      <a class="nav-link" href="/tin-tuc/">Tin tức</a>
+      <a class="btn-primary !px-6 !py-2.5 !shadow-none" href="/#contact">Liên hệ</a>
     </nav>
-    <button id="menu-toggle" class="md:hidden p-2 -mr-2 text-ink" aria-label="Mở menu" aria-expanded="false">
+    <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-label="Mở menu" aria-expanded="false">
       <svg id="icon-menu" class="ic text-2xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <svg id="icon-close" class="ic text-2xl" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
-  <nav id="mobile-menu" hidden class="md:hidden border-t border-line/60 bg-paper px-6 py-4 flex flex-col gap-4" aria-label="Menu di động">
+  <nav id="mobile-menu" hidden class="lg:hidden border-t border-line/60 bg-paper px-6 py-5 flex flex-col gap-4" aria-label="Menu di động">
     <a class="nav-link py-1" href="/#about">Về Elise</a>
     <a class="nav-link py-1" href="/#services">Chuyên môn</a>
-    <a class="nav-link py-1" href="/#portfolio" hidden>Case study</a>
+    <a class="nav-link py-1" href="/#portfolio">Dự án</a>
     <a class="nav-link py-1" href="/#books">Sách</a>
-    <a class="nav-link py-1" href="/#blog" hidden>Tạp chí</a>
-    <a class="btn-primary text-xs w-full" href="/#contact">Liên hệ</a>
+    <a class="nav-link py-1" href="/#partners">Đối tác</a>
+    <a class="nav-link py-1" href="/tin-tuc/">Tin tức</a>
+    <a class="btn-primary w-full !shadow-none" href="/#contact">Liên hệ</a>
   </nav>
 </header>
 
 <main>
 
 <!-- ===== HERO ===== -->
-<section class="pt-28 lg:pt-32 pb-12 lg:pb-16">
-  <div class="max-w-site mx-auto px-6 lg:px-8">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+<section class="hero-wash relative overflow-hidden pt-28 pb-14 lg:pt-24 lg:pb-12 lg:min-h-[92vh] lg:flex lg:items-center">
+  <div class="max-w-site mx-auto px-6 lg:px-8 w-full">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       <div class="lg:col-span-7 order-2 lg:order-1">
-        <p class="kicker mb-6">Chiến lược thương hiệu · Copywriting · AI</p>
-        <h1 class="font-script text-6xl sm:text-7xl lg:text-8xl text-clay leading-[1.15] -ml-1">Elise Hạnh Nguyễn</h1>
-        <p class="font-serif italic text-3xl sm:text-4xl lg:text-5xl text-ink mt-1 mb-7">— Nữ Quân Sư</p>
-        <p class="font-sans text-xs font-medium text-stone uppercase tracking-[0.14em] mb-8">Copywriter · Journalist · Author · Solopreneur</p>
-        <p class="font-serif text-xl lg:text-2xl text-ink/85 leading-relaxed max-w-xl mb-2">“Raw truth, <em class="breathe">Real craft</em>.<br class="sm:hidden"/> Built to last.”</p>
-        <p class="italic text-stone mb-9">Đan sự thật, dệt giá trị, kiến tạo bản sắc.</p>
-        <div class="flex flex-wrap items-center gap-6">
-          <a class="btn-primary" href="/#contact">Nhận giải pháp</a>
-          <a class="btn-ghost" href="/#portfolio" hidden>Xem case study<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <p class="kicker kicker-line mb-5">Chiến lược thương hiệu · Copywriting · AI</p>
+        <h1 class="font-serif font-bold tracking-tight leading-[1.05] text-ink text-[clamp(2.5rem,5.6vw,4.5rem)]">Elise Hạnh Nguyễn</h1>
+        <p class="font-script text-gold leading-[1.2] text-[clamp(2.75rem,5.8vw,4.5rem)] mt-1">Nữ Quân Sư</p>
+        <p class="mt-6 border-l-2 border-bronze/30 pl-5 py-1 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-bronze">Copywriter | Journalist | Author &amp; Solopreneur</p>
+        <div class="mt-9 max-w-xl">
+          <p class="text-xl md:text-2xl text-stone leading-relaxed">“Raw truth, Real Craft. Built to last.”</p>
+          <p class="font-serif italic text-lg md:text-xl text-bronze mt-1">Đan sự thật, dệt giá trị, kiến tạo bản sắc.</p>
+        </div>
+        <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <a class="btn-primary hover:scale-[1.02]" href="/#contact">Nhận giải pháp</a>
+          <a class="btn-ghost group" href="/tin-tuc/">Đọc tin tức <svg class="ic transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
       <div class="lg:col-span-5 order-1 lg:order-2">
         <figure class="relative max-w-xs sm:max-w-sm mx-auto lg:max-w-none">
-          <div class="aspect-[4/5] overflow-hidden rounded-lg border border-line shadow-lg rotate-1">
+          <div class="group relative z-10 aspect-[4/5] overflow-hidden rounded-[2rem] border border-line/60 shadow-2xl">
             <picture>
               <source srcset="/assets/images/opt/elise_hero_main.webp" type="image/webp"/>
-              <img src="/assets/images/opt/elise_hero_main.jpg" alt="Chân dung Elise Hạnh Nguyễn" class="w-full h-full object-cover" width="1100" height="1375" fetchpriority="high"/>
+              <img src="/assets/images/opt/elise_hero_main.jpg" alt="Chân dung Elise Hạnh Nguyễn" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 motion-reduce:transform-none" width="1100" height="1375" fetchpriority="high"/>
             </picture>
           </div>
-          <div class="absolute -bottom-4 -left-4 h-20 w-20 border-b border-l border-clay/30 rounded-bl-2xl -z-10" aria-hidden="true"></div>
+          <div class="absolute -top-5 -right-5 h-28 w-28 border-t-2 border-r-2 border-bronze/25 rounded-tr-[3rem]" aria-hidden="true"></div>
         </figure>
       </div>
     </div>
-
-    <!-- Dòng số liệu -->
-    <p class="mt-12 lg:mt-16 pt-8 border-t border-line flex flex-wrap justify-center gap-x-10 gap-y-3 text-center text-sm text-stone">
-      <span><strong class="font-serif text-2xl text-ink font-semibold">15+</strong> năm làm nghề</span>
-      <span><strong class="font-serif text-2xl text-ink font-semibold">14+</strong> thương hiệu đồng hành</span>
-      <span><strong class="font-serif text-2xl text-ink font-semibold">04</strong> đầu sách đang viết</span>
-      <span><strong class="font-serif text-2xl text-ink font-semibold">02</strong> thị trường Việt&nbsp;Nam — Hoa&nbsp;Kỳ</span>
-    </p>
   </div>
 </section>
 
 <!-- ===== ABOUT ===== -->
-<section class="py-16 lg:py-24 bg-cream" id="about">
+<section class="py-20 lg:py-28" id="about">
   <div class="max-w-site mx-auto px-6 lg:px-8">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-      <div class="lg:col-span-7">
-        <p class="kicker mb-4">Về Elise</p>
-        <h2 class="font-serif text-4xl lg:text-5xl leading-tight mb-7">Triết lý <em class="text-clay">Tough Love</em></h2>
-        <div class="space-y-5 text-ink/80 leading-8 text-[17px] max-w-2xl">
-          <p>Với hơn 15 năm trong ngành truyền thông và chiến lược, tôi không chỉ tìm kiếm hay xây dựng giải pháp. Tôi tin vào giá trị của sự thật <em>(Raw Truth)</em> và sự tỉ mỉ trong từng đường nét thủ công <em>(Real Craft)</em>.</p>
-          <p>Hành trình của tôi là sự giao thoa giữa tư duy sắc bén của một nhà báo, tầm nhìn của một chuyên gia Marcom và sự nhạy bén của một doanh nhân trong kỷ nguyên AI — chiều sâu văn hóa Á Đông đan cùng tư duy kinh doanh toàn cầu.</p>
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <h2 class="section-title mb-8">Triết lý <br/><em class="text-bronze">Tough Love</em></h2>
+        <div class="space-y-5 text-stone text-[17px] leading-8">
+          <p>Với hơn 15 năm kinh nghiệm trong ngành truyền thông và chiến lược, tôi không chỉ tìm kiếm hay xây dựng giải pháp. Tôi tin vào giá trị của sự thật (Raw Truth) và sự tỉ mỉ trong từng đường nét thủ công (Real Craft).</p>
+          <p>Hành trình của tôi là sự giao thoa giữa tư duy sắc bén của một nhà báo, tầm nhìn của một chuyên gia Marcom và sự nhạy bén của một doanh nhân trong kỷ nguyên AI. Tôi mang đến sự kết hợp giữa chiều sâu văn hóa Á Đông và tư duy kinh doanh toàn cầu.</p>
         </div>
-        <p class="font-script text-4xl text-clay/80 mt-8">Mộc &amp; Thật</p>
-        <ul class="flex flex-wrap gap-2.5 mt-6" aria-label="Lĩnh vực chuyên môn">
-          <li class="px-4 py-1 rounded-full border border-bronze/40 font-sans text-xs text-bronze">Copywriting</li>
-          <li class="px-4 py-1 rounded-full border border-bronze/40 font-sans text-xs text-bronze">Journalism</li>
-          <li class="px-4 py-1 rounded-full border border-bronze/40 font-sans text-xs text-bronze">Marcom &amp; PR</li>
-          <li class="px-4 py-1 rounded-full border border-bronze/40 font-sans text-xs text-bronze">AI Trainer</li>
+        <ul class="flex flex-wrap gap-2.5 mt-9" aria-label="Lĩnh vực chuyên môn">
+          <li class="px-4 py-1.5 rounded-full border border-bronze/30 font-sans text-xs font-medium uppercase tracking-wider text-bronze">Copywriting</li>
+          <li class="px-4 py-1.5 rounded-full border border-bronze/30 font-sans text-xs font-medium uppercase tracking-wider text-bronze">Journalist</li>
+          <li class="px-4 py-1.5 rounded-full border border-bronze/30 font-sans text-xs font-medium uppercase tracking-wider text-bronze">Marcom</li>
+          <li class="px-4 py-1.5 rounded-full border border-bronze/30 font-sans text-xs font-medium uppercase tracking-wider text-bronze">AI Trainer</li>
         </ul>
       </div>
-      <div class="lg:col-span-5">
-        <figure class="relative max-w-xs mx-auto lg:max-w-sm">
-          <div class="aspect-[3/4] rounded-lg overflow-hidden border border-line -rotate-1">
-            <picture>
-              <source srcset="/assets/images/opt/elise_about_1.webp" type="image/webp"/>
-              <img src="/assets/images/opt/elise_about_1.jpg" alt="Elise Hạnh Nguyễn trong công việc" class="w-full h-full object-cover" width="800" height="1067" loading="lazy"/>
-            </picture>
+      <div class="lg:col-span-7">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
+          <div class="space-y-6 lg:space-y-8">
+            <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-cream">
+              <picture>
+                <source srcset="/assets/images/opt/elise_about_1.webp" type="image/webp"/>
+                <img src="/assets/images/opt/elise_about_1.jpg" alt="Elise phác thảo mẫu thêu trên vải" class="anh-hover w-full h-full object-cover" width="800" height="1067" loading="lazy"/>
+              </picture>
+            </div>
+            <div class="p-8 bg-cream rounded-2xl border border-line/70">
+              <h3 class="font-serif text-2xl mb-3 text-bronze">Nữ Quân Sư</h3>
+              <p class="text-[15px] leading-7 text-stone">Không chỉ là tư vấn, tôi đồng hành để khai phóng bản sắc thực sự của thương hiệu.</p>
+            </div>
           </div>
-          <figcaption class="absolute -bottom-5 right-0 bg-paper border border-line rounded-md px-5 py-3 shadow-sm rotate-1">
-            <span class="font-script text-2xl text-clay">Nữ Quân Sư</span>
-          </figcaption>
-        </figure>
+          <div class="space-y-6 lg:space-y-8 sm:pt-16">
+            <div class="p-8 bg-cream rounded-2xl border border-line/70">
+              <h3 class="font-serif text-2xl mb-3 text-gold">Mộc &amp; Thật</h3>
+              <p class="text-[15px] leading-7 text-stone">Vẻ đẹp bền vững đến từ sự chân thành và những giá trị cốt lõi không thể sao chép.</p>
+            </div>
+            <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-cream">
+              <picture>
+                <source srcset="/assets/images/opt/elise_about_2.webp" type="image/webp"/>
+                <img src="/assets/images/opt/elise_about_2.jpg" alt="Elise bên sản phẩm thủ công" class="anh-hover w-full h-full object-cover" width="800" height="1067" loading="lazy"/>
+              </picture>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== EXPERTISE ===== -->
-<section class="py-16 lg:py-24" id="services">
+<section class="py-20 lg:py-28 bg-white" id="services">
   <div class="max-w-site mx-auto px-6 lg:px-8">
-    <div class="max-w-2xl mb-12">
-      <p class="kicker mb-4">Chuyên môn</p>
-      <h2 class="font-serif text-4xl lg:text-5xl leading-tight">Ba trụ cột tôi đứng cùng thương hiệu của bạn</h2>
+    <div class="text-center mb-14 lg:mb-20">
+      <h2 class="section-title mb-6">Chuyên môn</h2>
+      <span class="rule mx-auto" aria-hidden="true"></span>
     </div>
-    <div class="grid md:grid-cols-3 gap-x-12 gap-y-10">
-      <article class="border-t border-line pt-7">
-        <p class="font-script text-4xl text-clay/60 mb-4">một</p>
-        <h3 class="font-serif text-2xl leading-snug mb-3">Copywriting &amp; Content</h3>
-        <p class="text-ink/75 leading-7 mb-4"><em>The Writer</em> — chắt lọc ngôn từ để kể những câu chuyện chạm đến tâm hồn, xây dựng lòng tin qua sự thành thực.</p>
-        <p class="font-sans text-xs text-stone">Brand Voice · Narrative Strategy · Editorial</p>
+    <div class="grid md:grid-cols-3 gap-px bg-line rounded-2xl overflow-hidden border border-line">
+      <article class="group relative p-9 lg:p-12 bg-paper hover:bg-cream transition-colors duration-500">
+        <span class="absolute top-8 right-8 font-serif font-bold text-6xl lg:text-7xl leading-none text-bronze/20 transition-transform duration-500 group-hover:scale-125 group-hover:-translate-x-2" aria-hidden="true">01</span>
+        <svg class="ic text-4xl text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <h3 class="font-serif text-[1.7rem] leading-snug mt-7 mb-4">Copywriting <br/>&amp; Content</h3>
+        <p class="text-stone leading-7">The Writer: Chắt lọc ngôn từ để kể những câu chuyện chạm đến tâm hồn, xây dựng lòng tin qua sự thành thực.</p>
+        <ul class="mt-7 space-y-2.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-stone/75">
+          <li>Brand Voice</li>
+          <li>Narrative Strategy</li>
+          <li>Editorial Content</li>
+        </ul>
       </article>
-      <article class="border-t border-line pt-7">
-        <p class="font-script text-4xl text-clay/60 mb-4">hai</p>
-        <h3 class="font-serif text-2xl leading-snug mb-3">Marcom &amp; PR Strategy</h3>
-        <p class="text-ink/75 leading-7 mb-4"><em>The Strategist</em> — kiến tạo lộ trình truyền thông bền vững, định vị bản sắc trong lòng công chúng mục tiêu.</p>
-        <p class="font-sans text-xs text-stone">Crisis Management · Global Branding · PR</p>
+      <article class="group relative p-9 lg:p-12 bg-paper hover:bg-cream transition-colors duration-500">
+        <span class="absolute top-8 right-8 font-serif font-bold text-6xl lg:text-7xl leading-none text-bronze/20 transition-transform duration-500 group-hover:scale-125 group-hover:-translate-x-2" aria-hidden="true">02</span>
+        <svg class="ic text-4xl text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>
+        <h3 class="font-serif text-[1.7rem] leading-snug mt-7 mb-4">Marcom <br/>&amp; PR Strategy</h3>
+        <p class="text-stone leading-7">The Strategist: Kiến tạo lộ trình truyền thông bền vững, định vị bản sắc trong lòng công chúng mục tiêu.</p>
+        <ul class="mt-7 space-y-2.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-stone/75">
+          <li>Crisis Management</li>
+          <li>Global Branding</li>
+          <li>PR Outreach</li>
+        </ul>
       </article>
-      <article class="border-t border-line pt-7">
-        <p class="font-script text-4xl text-clay/60 mb-4">ba</p>
-        <h3 class="font-serif text-2xl leading-snug mb-3">AI &amp; Cross-border Business</h3>
-        <p class="text-ink/75 leading-7 mb-4"><em>The Solopreneur</em> — tối ưu vận hành bằng AI và mở rộng biên giới kinh doanh trên các nền tảng toàn cầu.</p>
-        <p class="font-sans text-xs text-stone">AI Integration · Global E-commerce</p>
+      <article class="group relative p-9 lg:p-12 bg-paper hover:bg-cream transition-colors duration-500">
+        <span class="absolute top-8 right-8 font-serif font-bold text-6xl lg:text-7xl leading-none text-bronze/20 transition-transform duration-500 group-hover:scale-125 group-hover:-translate-x-2" aria-hidden="true">03</span>
+        <svg class="ic text-4xl text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
+        <h3 class="font-serif text-[1.7rem] leading-snug mt-7 mb-4">AI &amp; Cross-border <br/>Business</h3>
+        <p class="text-stone leading-7">The Solopreneur: Tối ưu vận hành bằng AI và mở rộng biên giới kinh doanh trên các nền tảng toàn cầu.</p>
+        <ul class="mt-7 space-y-2.5 font-sans text-xs font-medium uppercase tracking-[0.14em] text-stone/75">
+          <li>AI Integration</li>
+          <li>Global E-commerce</li>
+          <li>Digital Transformation</li>
+        </ul>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ===== QUOTE ===== -->
-<section class="py-16 lg:py-24 bg-espresso text-paper/90">
-  <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-    <blockquote class="font-serif text-2xl md:text-3xl lg:text-4xl leading-relaxed">
-      “Trong một thế giới ồn ào, sự <span class="font-script not-italic text-[1.5em] leading-none breathe-script" style="color:#E8A98C">chân thật</span> là vũ khí tối thượng của một <em class="breathe">thương hiệu bền vững</em>.”
+<section class="py-24 lg:py-36">
+  <div class="group max-w-5xl mx-auto px-6 lg:px-8 text-center">
+    <span class="inline-block font-serif text-7xl leading-none text-bronze/40 mb-6 transition-all duration-700 group-hover:scale-125 group-hover:rotate-6 group-hover:text-gold" aria-hidden="true">“</span>
+    <blockquote class="font-serif text-3xl md:text-4xl lg:text-[3.25rem] leading-snug lg:leading-[1.35] text-ink">
+      Trong một thế giới ồn ào, <br class="hidden md:block"/>sự <span class="inline-block font-script text-bronze text-[1.3em] leading-none transition-transform duration-300 hover:scale-110 hover:rotate-2">chân thật</span> là vũ khí tối thượng <br class="hidden md:block"/>của một <span class="inline-block font-script text-gold text-[1.3em] leading-none transition-transform duration-300 hover:scale-110 hover:-rotate-2">thương hiệu</span> bền vững.
     </blockquote>
-    <cite class="not-italic block mt-9"><span class="font-script text-3xl text-paper/70">Elise Hạnh Nguyễn</span></cite>
+    <cite class="not-italic block mt-12 font-sans text-xs font-medium uppercase tracking-[0.3em] text-stone/70">Elise Hạnh Nguyễn</cite>
   </div>
 </section>
 
-<!-- ===== CASE STUDIES — mục lục tạp chí ===== -->
-<!-- TẠM ẨN 19/11/2026: 5 case study còn ô chờ điền. Gỡ ẩn = bỏ thuộc tính hidden ở đây, ở link "Case study" trên menu và ở nút "Xem case study" đầu trang. -->
-<section class="py-16 lg:py-24" id="portfolio" hidden>
+<!-- ===== DỰ ÁN TIÊU BIỂU ===== -->
+<!-- Chị xác nhận 11/12/2026: ba dự án là thật, chỉ ảnh của bản cũ là ảnh mẫu. Ô màu có chữ cái đầu đang thay chỗ ảnh.
+     Khi có ảnh thật: đặt vào assets/images/opt/ rồi thay <span> chữ cái bằng <img class="w-full h-full object-cover ...">. -->
+<section class="py-20 lg:py-28 bg-white border-t border-line/60" id="portfolio">
   <div class="max-w-site mx-auto px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-      <div>
-        <p class="kicker mb-4">Case study</p>
-        <h2 class="font-serif text-4xl lg:text-5xl leading-tight">Những dự án được xây<br/>bằng tâm thế <em class="text-clay">thủ công</em></h2>
-      </div>
-      <p class="italic text-stone max-w-xs text-[15px]">Hospitality cao cấp và thương mại điện tử — hai địa hạt tôi hiểu bằng trải nghiệm làm nghề.</p>
+    <div class="mb-12 lg:mb-16">
+      <h2 class="section-title mb-4">Dự án tiêu biểu</h2>
+      <p class="text-stone text-lg">Những dự án được xây dựng với tâm thế thủ công.</p>
     </div>
-
-    <div class="border-t border-line">
-      <a href="/work/emperor-cruises" class="group flex items-center gap-5 lg:gap-8 py-6 border-b border-line hover:bg-cream/60 transition-colors px-2 -mx-2">
-        <span class="font-serif italic text-stone/60 w-7 shrink-0">01</span>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-serif text-xl lg:text-2xl group-hover:text-clay transition-colors">Emperor Cruises <span class="italic text-stone font-normal">— Nha Trang</span></h3>
-          <p class="italic text-stone text-[15px] mt-0.5">Kể chuyện di sản trên vịnh Nha Trang</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+      <article class="group">
+        <div class="relative aspect-[16/10] overflow-hidden rounded-xl bg-espresso mb-6 flex items-center justify-center" aria-hidden="true">
+          <span class="font-serif italic text-[7rem] leading-none text-paper/25 transition-transform duration-700 group-hover:scale-110">H</span>
+          <span class="absolute left-6 bottom-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-paper/60">01 · F&amp;B</span>
         </div>
-        <span class="hidden md:block font-sans text-[11px] uppercase tracking-[0.14em] text-stone shrink-0">Hospitality · PR</span>
-        <svg class="ic text-stone group-hover:text-clay group-hover:translate-x-1 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
-      <a href="/work/lux-cruises-group" class="group flex items-center gap-5 lg:gap-8 py-6 border-b border-line hover:bg-cream/60 transition-colors px-2 -mx-2">
-        <span class="font-serif italic text-stone/60 w-7 shrink-0">02</span>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-serif text-xl lg:text-2xl group-hover:text-clay transition-colors">Lux Cruises Group</h3>
-          <p class="italic text-stone text-[15px] mt-0.5">Chiến lược thương hiệu tập đoàn du thuyền</p>
+        <h3 class="relative w-fit font-serif text-xl mb-2 text-clay transition-colors duration-500 group-hover:text-clay-deep">
+          <span class="relative z-10">The Heritage Collection</span>
+          <span class="absolute bottom-[2px] left-0 h-1 w-0 bg-clay/30 transition-all duration-500 ease-out group-hover:w-full" aria-hidden="true"></span>
+        </h3>
+        <p class="font-sans text-xs font-medium uppercase tracking-[0.14em] text-stone/80">F&amp;B • Branding • Narrative</p>
+      </article>
+      <article class="group">
+        <div class="relative aspect-[16/10] overflow-hidden rounded-xl bg-bronze mb-6 flex items-center justify-center" aria-hidden="true">
+          <span class="font-serif italic text-[7rem] leading-none text-paper/25 transition-transform duration-700 group-hover:scale-110">S</span>
+          <span class="absolute left-6 bottom-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-paper/60">02 · Hospitality</span>
         </div>
-        <span class="hidden md:block font-sans text-[11px] uppercase tracking-[0.14em] text-stone shrink-0">Hospitality · Strategy</span>
-        <svg class="ic text-stone group-hover:text-clay group-hover:translate-x-1 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
-      <a href="/work/diamond-bay-resort" class="group flex items-center gap-5 lg:gap-8 py-6 border-b border-line hover:bg-cream/60 transition-colors px-2 -mx-2">
-        <span class="font-serif italic text-stone/60 w-7 shrink-0">03</span>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-serif text-xl lg:text-2xl group-hover:text-clay transition-colors">Diamond Bay <span class="italic text-stone font-normal">Resort &amp; Spa</span></h3>
-          <p class="italic text-stone text-[15px] mt-0.5">Truyền thông điểm đến nghỉ dưỡng</p>
+        <h3 class="relative w-fit font-serif text-xl mb-2 text-clay transition-colors duration-500 group-hover:text-clay-deep">
+          <span class="relative z-10">Solitude Retreats</span>
+          <span class="absolute bottom-[2px] left-0 h-1 w-0 bg-clay/30 transition-all duration-500 ease-out group-hover:w-full" aria-hidden="true"></span>
+        </h3>
+        <p class="font-sans text-xs font-medium uppercase tracking-[0.14em] text-stone/80">Hospitality • PR Strategy</p>
+      </article>
+      <article class="group">
+        <div class="relative aspect-[16/10] overflow-hidden rounded-xl bg-clay mb-6 flex items-center justify-center" aria-hidden="true">
+          <span class="font-serif italic text-[7rem] leading-none text-paper/30 transition-transform duration-700 group-hover:scale-110">A</span>
+          <span class="absolute left-6 bottom-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-paper/70">03 · E-commerce</span>
         </div>
-        <span class="hidden md:block font-sans text-[11px] uppercase tracking-[0.14em] text-stone shrink-0">Hospitality · Content</span>
-        <svg class="ic text-stone group-hover:text-clay group-hover:translate-x-1 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
-      <a href="/work/lazada" class="group flex items-center gap-5 lg:gap-8 py-6 border-b border-line hover:bg-cream/60 transition-colors px-2 -mx-2">
-        <span class="font-serif italic text-stone/60 w-7 shrink-0">04</span>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-serif text-xl lg:text-2xl group-hover:text-clay transition-colors">Lazada</h3>
-          <p class="italic text-stone text-[15px] mt-0.5">Nội dung thương mại ở quy mô nền tảng</p>
-        </div>
-        <span class="hidden md:block font-sans text-[11px] uppercase tracking-[0.14em] text-stone shrink-0">E-commerce · Campaign</span>
-        <svg class="ic text-stone group-hover:text-clay group-hover:translate-x-1 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
-      <a href="/work/selly" class="group flex items-center gap-5 lg:gap-8 py-6 border-b border-line hover:bg-cream/60 transition-colors px-2 -mx-2">
-        <span class="font-serif italic text-stone/60 w-7 shrink-0">05</span>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-serif text-xl lg:text-2xl group-hover:text-clay transition-colors">Selly.vn</h3>
-          <p class="italic text-stone text-[15px] mt-0.5">Tăng trưởng bằng cộng đồng bán hàng</p>
-        </div>
-        <span class="hidden md:block font-sans text-[11px] uppercase tracking-[0.14em] text-stone shrink-0">Social Commerce</span>
-        <svg class="ic text-stone group-hover:text-clay group-hover:translate-x-1 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
+        <h3 class="relative w-fit font-serif text-xl mb-2 text-clay transition-colors duration-500 group-hover:text-clay-deep">
+          <span class="relative z-10">Artisan Global Store</span>
+          <span class="absolute bottom-[2px] left-0 h-1 w-0 bg-clay/30 transition-all duration-500 ease-out group-hover:w-full" aria-hidden="true"></span>
+        </h3>
+        <p class="font-sans text-xs font-medium uppercase tracking-[0.14em] text-stone/80">E-commerce • Etsy/Amazon</p>
+      </article>
     </div>
-    <p class="mt-8 italic text-stone">Dự án tiếp theo có thể là của bạn — <a href="/#contact" class="text-clay underline underline-offset-4 hover:text-clay-deep">bắt đầu cuộc trò chuyện</a>.</p>
   </div>
 </section>
 
 <!-- ===== BOOKS ===== -->
-<section class="py-16 lg:py-24 bg-cream" id="books">
+<section class="py-20 lg:py-28 bg-cream/60 border-y border-line/60" id="books">
   <div class="max-w-site mx-auto px-6 lg:px-8">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-      <div class="lg:col-span-5">
-        <p class="kicker mb-4">Author</p>
-        <h2 class="font-serif text-4xl lg:text-5xl leading-tight mb-6">Sách — nơi con số gặp <em class="text-clay">nghệ thuật</em></h2>
-        <p class="text-ink/80 leading-8 text-[17px] mb-8">Trong vai trò một tác giả, tôi mượn sự tĩnh lặng để đào sâu vào tận cùng của những chủ đề đa dạng — từ văn hóa lịch sử, khoa học viễn tưởng đến những chân lý trần trụi của kinh doanh.</p>
+    <div class="flex items-end justify-between gap-8 mb-12 lg:mb-16">
+      <div>
+        <h2 class="section-title mb-3">Sách sắp ra mắt</h2>
+        <p class="text-stone">Những đầu sách đa thể loại đang được viết.</p>
+      </div>
+      <svg class="ic text-5xl text-bronze/50 hidden md:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18V5a1 1 0 0 1 1-1h5a3 3 0 0 1 3 3 3 3 0 0 1 3-3h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4a1 1 0 0 1-1-1Z"/></svg>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+      <div class="space-y-12">
+        <div>
+          <p class="kicker kicker-line mb-6">Tác giả</p>
+          <h3 class="font-serif text-3xl md:text-4xl leading-tight mb-6">Sách: Sự giao thoa của <em class="text-bronze">những con số &amp; nghệ thuật</em></h3>
+          <p class="text-stone text-[17px] leading-8">Trong vai trò một tác giả, tôi mượn sự tĩnh lặng để đào sâu vào tận cùng của những chủ đề đa dạng. Mỗi cuốn sách là sự khai phá bản ngã, từ văn hóa lịch sử, khoa học viễn tưởng đến những chân lý trần trụi của kinh doanh.</p>
+        </div>
+
         <!-- Sách nổi bật -->
-        <div class="max-w-xs bg-paper border border-line rounded-lg p-8 shadow-sm -rotate-1">
-          <p class="kicker mb-4">Sắp ra mắt</p>
-          <p class="font-script text-5xl text-ink leading-snug mb-3">Người Thêu Dệt</p>
-          <p class="text-sm text-ink/70 italic">“Tuyển tập chân lý trần trụi về nghề chắp bút và xây dựng thương hiệu.”</p>
+        <div class="group relative max-w-sm w-full mx-auto lg:mx-0">
+          <div class="absolute inset-0 bg-clay/15 rounded-3xl rotate-3 transition-transform duration-700 group-hover:rotate-6" aria-hidden="true"></div>
+          <div class="relative bg-paper p-10 md:p-12 rounded-3xl border border-line shadow-[0_20px_50px_-20px_rgba(192,92,63,0.25)] -rotate-3 transition-transform duration-700 group-hover:rotate-0 flex flex-col aspect-[5/6]">
+            <p class="kicker mb-6">Sắp ra mắt</p>
+            <p class="font-script text-5xl md:text-6xl text-ink leading-tight mb-4 transition-colors duration-500 group-hover:text-clay">Người <br/>Thêu Dệt</p>
+            <p class="text-stone italic text-[15px] leading-7">“Tuyển tập chân lý trần trụi về nghề chắp bút và xây dựng thương hiệu.”</p>
+            <div class="mt-auto border-t border-line pt-5 flex items-center gap-4">
+              <span class="w-10 h-10 rounded-full border border-clay flex items-center justify-center p-1 shrink-0" aria-hidden="true"><span class="w-full h-full bg-clay/40 rounded-full animate-pulse motion-reduce:animate-none"></span></span>
+              <div>
+                <p class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-bronze">Tập chuyên khảo</p>
+                <p class="font-sans text-[11px] uppercase tracking-wider text-stone/70 mt-1">Elise H. Nguyễn</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="lg:col-span-7 lg:pt-8">
-        <ul class="border-t border-line">
-          <li class="flex items-baseline justify-between gap-6 py-5 border-b border-line">
-            <div>
-              <h3 class="font-serif text-xl">Bí Mật Hoa Hồng</h3>
-              <p class="italic text-stone text-[15px] mt-0.5">Tuyển tập chữa lành cho trẻ em &amp; người lớn</p>
+
+      <div class="space-y-5 lg:pt-6">
+        <h3 class="font-serif text-2xl mb-7 flex items-center gap-3">
+          <svg class="ic text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>
+          Tuyển tập sắp xuất bản
+        </h3>
+
+        <article class="group card flex items-start gap-5 p-5 md:p-6 transition-all duration-300 hover:border-clay/50 hover:bg-white hover:-translate-y-1">
+          <span class="w-14 h-16 bg-cream rounded-lg flex items-center justify-center shrink-0 border border-line/70 transition-colors duration-300 group-hover:bg-clay/10"><svg class="ic text-2xl text-bronze/70 transition-all duration-300 group-hover:text-clay group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M12 11.2V21"/><path d="M12 20c-3.2 0-5-1.8-5-5 3.2 0 5 1.8 5 5Zm0 0c3.2 0 5-1.8 5-5-3.2 0-5 1.8-5 5Z"/></svg></span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-1.5">
+              <h4 class="font-serif text-xl transition-colors duration-300 group-hover:text-clay">Bí Mật Hoa Hồng</h4>
+              <span class="px-3 py-0.5 bg-cream rounded-full font-sans text-[10px] font-medium uppercase tracking-wider text-stone">Truyện ngắn</span>
             </div>
-            <span class="font-sans text-[11px] uppercase tracking-[0.14em] text-stone shrink-0">Truyện ngắn</span>
-          </li>
-          <li class="flex items-baseline justify-between gap-6 py-5 border-b border-line">
-            <div>
-              <h3 class="font-serif text-xl">Delta VI</h3>
-              <p class="italic text-stone text-[15px] mt-0.5">Vũ trụ và những giới hạn của nhân loại</p>
+            <p class="text-[15px] leading-7 text-stone">Tuyển tập chân thành, chữa lành và sâu lắng dành cho trẻ em &amp; người lớn.</p>
+          </div>
+        </article>
+
+        <article class="group card flex items-start gap-5 p-5 md:p-6 transition-all duration-300 hover:border-clay/50 hover:bg-white hover:-translate-y-1">
+          <span class="w-14 h-16 bg-cream rounded-lg flex items-center justify-center shrink-0 border border-line/70 transition-colors duration-300 group-hover:bg-clay/10"><svg class="ic text-2xl text-bronze/70 transition-all duration-300 group-hover:text-clay group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2a2.1 2.1 0 0 0-3-3Z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0m1 7v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></svg></span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-1.5">
+              <h4 class="font-serif text-xl transition-colors duration-300 group-hover:text-clay">Delta VI</h4>
+              <span class="px-3 py-0.5 bg-cream rounded-full font-sans text-[10px] font-medium uppercase tracking-wider text-stone">Sci-Fi / KDP</span>
             </div>
-            <span class="font-sans text-[11px] uppercase tracking-[0.14em] text-stone shrink-0">Sci-Fi · KDP</span>
-          </li>
-          <li class="flex items-baseline justify-between gap-6 py-5 border-b border-line">
-            <div>
-              <h3 class="font-serif text-xl">Quan Gia</h3>
-              <p class="italic text-stone text-[15px] mt-0.5">Bức tranh bi tráng chốn quan trường</p>
+            <p class="text-[15px] leading-7 text-stone">Hành trình khoa học viễn tưởng khám phá vũ trụ và những giới hạn của nhân loại.</p>
+          </div>
+        </article>
+
+        <article class="group card flex items-start gap-5 p-5 md:p-6 transition-all duration-300 hover:border-clay/50 hover:bg-white hover:-translate-y-1">
+          <span class="w-14 h-16 bg-cream rounded-lg flex items-center justify-center shrink-0 border border-line/70 transition-colors duration-300 group-hover:bg-clay/10"><svg class="ic text-2xl text-bronze/70 transition-all duration-300 group-hover:text-clay group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10m4.7 11V10m4.6 11V10M19 21V10M2 10l10-6 10 6Z"/></svg></span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-1.5">
+              <h4 class="font-serif text-xl transition-colors duration-300 group-hover:text-clay">Quan Gia</h4>
+              <span class="px-3 py-0.5 bg-cream rounded-full font-sans text-[10px] font-medium uppercase tracking-wider text-stone">Tiểu thuyết lịch sử</span>
             </div>
-            <span class="font-sans text-[11px] uppercase tracking-[0.14em] text-stone shrink-0">Tiểu thuyết lịch sử</span>
-          </li>
-          <li class="flex items-baseline justify-between gap-6 py-5 border-b border-line">
-            <div>
-              <h3 class="font-serif text-xl">Triều Dâng</h3>
-              <p class="italic text-stone text-[15px] mt-0.5">Trường ca về tình yêu và thân phận</p>
+            <p class="text-[15px] leading-7 text-stone">Bức tranh lịch sử hào hùng và bi tráng, mộc mạc khắc họa chốn quan trường.</p>
+          </div>
+        </article>
+
+        <article class="group card flex items-start gap-5 p-5 md:p-6 transition-all duration-300 hover:border-clay/50 hover:bg-white hover:-translate-y-1">
+          <span class="w-14 h-16 bg-cream rounded-lg flex items-center justify-center shrink-0 border border-line/70 transition-colors duration-300 group-hover:bg-clay/10"><svg class="ic text-2xl text-bronze/70 transition-all duration-300 group-hover:text-clay group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2.5Zm0 0A2 2 0 0 0 6 21h13"/></svg></span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-1.5">
+              <h4 class="font-serif text-xl transition-colors duration-300 group-hover:text-clay">Triều Dâng</h4>
+              <span class="px-3 py-0.5 bg-cream rounded-full font-sans text-[10px] font-medium uppercase tracking-wider text-stone">Truyện dài 2 tập</span>
             </div>
-            <span class="font-sans text-[11px] uppercase tracking-[0.14em] text-stone shrink-0">Truyện dài · 2 tập</span>
-          </li>
-        </ul>
-        <a href="/#contact" data-subject="Publishing & Editorial" class="btn-primary mt-8 js-book-cta">Nhận thông báo khi sách ra mắt</a>
+            <p class="text-[15px] leading-7 text-stone">Trường ca về tình yêu và thân phận con người trước những biến thiên thời đại.</p>
+          </div>
+        </article>
+
+        <div class="pt-3">
+          <a href="/#contact" data-subject="Publishing & Editorial" class="btn-ghost group js-book-cta !text-clay">Nhận thông báo khi sách ra mắt <svg class="ic transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== PARTNERS ===== -->
-<section class="py-12 lg:py-16 border-b border-line/70" id="partners">
-  <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-    <p class="kicker mb-5">Thương hiệu từng hợp tác</p>
-    <p class="font-serif text-lg lg:text-xl leading-relaxed text-stone">
-      <a href="https://emperorcruises.com" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Emperor Cruises</a> ·
-      <a href="https://luxurytravelvietnam.com" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Luxury Travel VN</a> ·
-      <a href="https://diamondbayresort.vn" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Diamond Bay Resort</a> ·
-      <a href="https://lazada.vn" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Lazada</a> ·
-      <a href="https://selly.vn" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Selly.vn</a> ·
-      <a href="https://cafef.vn" target="_blank" rel="noopener" class="hover:text-clay transition-colors">CafeF</a> ·
-      <a href="https://afamily.vn" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Afamily</a> ·
-      <a href="https://sayweee.com" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Weee!</a> ·
-      <a href="https://rover.com" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Rover</a> ·
-      <a href="https://cooky.vn" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Cooky.vn</a> ·
-      <a href="https://datviettour.com.vn" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Đất Việt Tour</a> ·
-      <a href="https://eqvn.net" target="_blank" rel="noopener" class="hover:text-clay transition-colors">EQVN</a> ·
-      <a href="https://interimm.vn" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Interhome</a> ·
-      <a href="https://mushie.com" target="_blank" rel="noopener" class="hover:text-clay transition-colors">Mushie Studio</a>
+<section class="py-20 lg:py-24 bg-sand" id="partners">
+  <div class="max-w-site mx-auto px-6 lg:px-8">
+    <div class="text-center mb-12 lg:mb-14">
+      <h2 class="font-serif text-3xl md:text-4xl mb-3">Thương hiệu từng hợp tác</h2>
+      <p class="font-serif italic text-stone mb-7">Những dấu ấn chiến lược qua chữ viết</p>
+      <span class="rule mx-auto" aria-hidden="true"></span>
+    </div>
+    <ul class="flex flex-wrap justify-center items-baseline gap-x-10 gap-y-7 md:gap-x-14 md:gap-y-9 font-serif font-semibold text-xl md:text-2xl tracking-tight">
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://interimm.vn" target="_blank" rel="noopener noreferrer">Interhome</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://afamily.vn" target="_blank" rel="noopener noreferrer">Afamily</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://cafef.vn" target="_blank" rel="noopener noreferrer">CafeF</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://sayweee.com" target="_blank" rel="noopener noreferrer">Weee!</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://rover.com" target="_blank" rel="noopener noreferrer">Rover</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://cooky.vn" target="_blank" rel="noopener noreferrer">Cooky.vn</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://luxurytravelvietnam.com" target="_blank" rel="noopener noreferrer">Luxury Travel VN</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://emperorcruises.com" target="_blank" rel="noopener noreferrer">Emperor Cruises</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://diamondbayresort.vn" target="_blank" rel="noopener noreferrer">Diamond Bay Resort</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://datviettour.com.vn" target="_blank" rel="noopener noreferrer">Đất Việt Tour</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://eqvn.net" target="_blank" rel="noopener noreferrer">EQVN</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://lazada.vn" target="_blank" rel="noopener noreferrer">Lazada</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://selly.vn" target="_blank" rel="noopener noreferrer">Selly.vn</a></li>
+      <li><a class="inline-block text-ink/55 hover:text-clay hover:scale-110 transition-all duration-300" href="https://mushie.com" target="_blank" rel="noopener noreferrer">Mushie Studio</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== TIN TỨC ===== -->
+<section class="py-20 lg:py-28" id="tin-tuc">
+  <div class="max-w-site mx-auto px-6 lg:px-8">
+    <div class="text-center mb-14 lg:mb-16">
+      <h2 class="section-title mb-4">Tin tức</h2>
+      <p class="font-serif italic text-lg text-stone mb-7">Tin chọn lọc mỗi tuần cho người làm thương hiệu và người bán hàng ra nước ngoài</p>
+      <span class="rule mx-auto" aria-hidden="true"></span>
+    </div>
+    <!-- TIN-MOI:BAT-DAU — lệnh /trang-web thay phần giữa hai dấu này bằng 3 tin mới nhất -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <a href="/tin-tuc/tin-tuan-2026-12-11#etsy" class="card card-hover group relative overflow-hidden p-8 lg:p-9 flex flex-col">
+        <span class="absolute top-0 inset-x-0 h-1 bg-clay origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true"></span>
+        <p class="kicker mb-5">Etsy · <time datetime="2026-12-11">11/12/2026</time></p>
+        <h3 class="font-serif text-[1.4rem] leading-snug mb-4 group-hover:text-clay transition-colors">Từ 16/12, Etsy được dùng nội dung của người bán để huấn luyện AI</h3>
+        <p class="text-stone leading-7 mb-8 flex-grow">Điều khoản mới áp dụng cho mọi shop còn dùng Etsy sau ngày này. Việc nên làm trước 16/12.</p>
+        <span class="btn-ghost !text-clay">Đọc thêm <svg class="ic transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a>
+      <a href="/tin-tuc/tin-tuan-2026-12-11#tiktok-shop" class="card card-hover group relative overflow-hidden p-8 lg:p-9 flex flex-col">
+        <span class="absolute top-0 inset-x-0 h-1 bg-clay origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true"></span>
+        <p class="kicker mb-5">TikTok Shop · <time datetime="2026-12-11">11/12/2026</time></p>
+        <h3 class="font-serif text-[1.4rem] leading-snug mb-4 group-hover:text-clay transition-colors">TikTok Shop Mỹ báo tăng 84% mùa Black Friday, không công bố tổng doanh số</h3>
+        <p class="text-stone leading-7 mb-8 flex-grow">Vì sao một tỷ lệ tăng trưởng chưa đủ để dồn hàng vào một kênh, và công cụ nên mở trong Seller Center.</p>
+        <span class="btn-ghost !text-clay">Đọc thêm <svg class="ic transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a>
+      <a href="/tin-tuc/tin-tuan-2026-12-11#shopify-ai" class="card card-hover group relative overflow-hidden p-8 lg:p-9 flex flex-col">
+        <span class="absolute top-0 inset-x-0 h-1 bg-clay origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true"></span>
+        <p class="kicker mb-5">Shopify · AI · <time datetime="2026-12-11">11/12/2026</time></p>
+        <h3 class="font-serif text-[1.4rem] leading-snug mb-4 group-hover:text-clay transition-colors">Đơn do trợ lý AI đặt bị khiếu nại: Shopify tự thêm bằng chứng cho người bán</h3>
+        <p class="text-stone leading-7 mb-8 flex-grow">Khách bắt đầu để AI mua hàng thay mình. Người bán nhỏ cần biết ai chịu phí khi có tranh chấp.</p>
+        <span class="btn-ghost !text-clay">Đọc thêm <svg class="ic transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <!-- TIN-MOI:KET-THUC -->
+    <p class="text-center mt-12">
+      <a class="btn-ghost group" href="/tin-tuc/">Xem tất cả tin <svg class="ic transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </p>
   </div>
 </section>
 
-<!-- ===== BLOG ===== -->
-<!-- TẠM ẨN 19/11/2026: 3 bài còn ô chờ điền. Gỡ ẩn = bỏ thuộc tính hidden ở đây và ở link "Tạp chí" trên menu. -->
-<section class="py-16 lg:py-24" id="blog" hidden>
+<!-- ===== TESTIMONIALS ===== -->
+<!-- Chị bảo 11/12/2026: cứ cho hiện như bản cũ, chị sẽ cập nhật lời nhận xét sau. -->
+<section class="py-20 lg:py-28 bg-sand" id="testimonials">
   <div class="max-w-site mx-auto px-6 lg:px-8">
-    <div class="flex items-end justify-between gap-6 mb-10">
-      <div>
-        <p class="kicker mb-4">Tạp chí</p>
-        <h2 class="font-serif text-4xl lg:text-5xl leading-tight">Bài viết &amp; góc nhìn</h2>
-      </div>
-      <a href="/blog/" class="btn-ghost shrink-0">Xem tất cả <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <div class="text-center mb-14 lg:mb-16">
+      <h2 class="section-title mb-4">Tiếng nói Niềm tin</h2>
+      <p class="font-serif italic text-lg text-stone mb-7">Khách hàng nói gì về hành trình Tough Love cùng Elise</p>
+      <span class="rule mx-auto" aria-hidden="true"></span>
     </div>
-    <div class="border-t border-line">
-      <a href="/blog/tough-love-marketing" class="group flex items-center gap-5 lg:gap-8 py-6 border-b border-line hover:bg-cream/60 transition-colors px-2 -mx-2">
-        <span class="hidden sm:block font-sans text-[11px] uppercase tracking-[0.14em] text-stone w-24 shrink-0">Marketing</span>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-serif text-xl lg:text-2xl group-hover:text-clay transition-colors">Tough Love Marketing</h3>
-          <p class="italic text-stone text-[15px] mt-0.5">Tại sao sự thật quan trọng hơn doanh số tức thời?</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <figure class="group card relative overflow-hidden p-9 flex flex-col justify-between transition-all duration-500 hover:border-clay/40 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(192,92,63,0.2)]">
+        <div>
+          <span class="inline-block origin-right font-serif italic text-6xl leading-none text-clay opacity-30 transition-all duration-500 group-hover:opacity-100 group-hover:scale-110 group-hover:-rotate-12" aria-hidden="true">”</span>
+          <blockquote class="font-serif italic text-lg leading-8 text-ink">“Elise không chỉ viết nội dung; cô ấy dệt nên linh hồn của thương hiệu qua từng câu chữ. Phương pháp tiếp cận ‘tình yêu nghiêm khắc’ của cô đã buộc chúng tôi phải tìm ra tiếng nói đích thực của mình.”</blockquote>
         </div>
-        <svg class="ic text-stone group-hover:text-clay group-hover:translate-x-1 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
-      <a href="/blog/cau-chuyen-khoi-nghiep" class="group flex items-center gap-5 lg:gap-8 py-6 border-b border-line hover:bg-cream/60 transition-colors px-2 -mx-2">
-        <span class="hidden sm:block font-sans text-[11px] uppercase tracking-[0.14em] text-stone w-24 shrink-0">Hành trình</span>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-serif text-xl lg:text-2xl group-hover:text-clay transition-colors">Câu chuyện khởi nghiệp</h3>
-          <p class="italic text-stone text-[15px] mt-0.5">Từ tòa soạn báo đến “Solopreneur” trên đất Mỹ</p>
+        <figcaption class="mt-8 border-t border-line pt-5 transition-colors duration-500 group-hover:border-clay/30">
+          <p class="font-semibold text-ink transition-colors duration-500 group-hover:text-clay">Ms Thea Vu</p>
+          <p class="font-sans text-xs font-medium uppercase tracking-[0.14em] text-stone/75 mt-1">Founder của Artisan Bloom</p>
+        </figcaption>
+      </figure>
+      <figure class="group card relative overflow-hidden p-9 flex flex-col justify-between transition-all duration-500 hover:border-clay/40 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(192,92,63,0.2)]">
+        <div>
+          <span class="inline-block origin-right font-serif italic text-6xl leading-none text-clay opacity-30 transition-all duration-500 group-hover:opacity-100 group-hover:scale-110 group-hover:-rotate-12" aria-hidden="true">”</span>
+          <blockquote class="font-serif italic text-lg leading-8 text-ink">“Độ tỉ mỉ và tâm huyết mà Elise mang vào chiến lược Marcom thực sự hiếm có. Cô ấy coi trọng sự thật nguyên bản hơn là những chỉ số ảo, và điều đó được thể hiện rõ qua kết quả của chúng tôi.”</blockquote>
         </div>
-        <svg class="ic text-stone group-hover:text-clay group-hover:translate-x-1 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
-      <a href="/blog/goc-nhin-van-hoa" class="group flex items-center gap-5 lg:gap-8 py-6 border-b border-line hover:bg-cream/60 transition-colors px-2 -mx-2">
-        <span class="hidden sm:block font-sans text-[11px] uppercase tracking-[0.14em] text-stone w-24 shrink-0">Văn hóa</span>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-serif text-xl lg:text-2xl group-hover:text-clay transition-colors">Góc nhìn Văn hóa</h3>
-          <p class="italic text-stone text-[15px] mt-0.5">Văn hóa Á Đông trong tư duy chiến lược hiện đại</p>
+        <figcaption class="mt-8 border-t border-line pt-5 transition-colors duration-500 group-hover:border-clay/30">
+          <p class="font-semibold text-ink transition-colors duration-500 group-hover:text-clay">Ms Giang Ngo</p>
+          <p class="font-sans text-xs font-medium uppercase tracking-[0.14em] text-stone/75 mt-1">CEO, Solitude Retreats</p>
+        </figcaption>
+      </figure>
+      <figure class="group card relative overflow-hidden p-9 flex flex-col justify-between transition-all duration-500 hover:border-clay/40 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(192,92,63,0.2)]">
+        <div>
+          <span class="inline-block origin-right font-serif italic text-6xl leading-none text-clay opacity-30 transition-all duration-500 group-hover:opacity-100 group-hover:scale-110 group-hover:-rotate-12" aria-hidden="true">”</span>
+          <blockquote class="font-serif italic text-lg leading-8 text-ink">“Một chiến lược gia xuất sắc, người thấu hiểu sự giao thoa giữa AI và dấu ấn con người. Cô ấy đã giúp chúng tôi mở rộng toàn cầu mà không đánh mất đi bản sắc cốt lõi.”</blockquote>
         </div>
-        <svg class="ic text-stone group-hover:text-clay group-hover:translate-x-1 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
+        <figcaption class="mt-8 border-t border-line pt-5 transition-colors duration-500 group-hover:border-clay/30">
+          <p class="font-semibold text-ink transition-colors duration-500 group-hover:text-clay">Mr Binh Minh</p>
+          <p class="font-sans text-xs font-medium uppercase tracking-[0.14em] text-stone/75 mt-1">Giám đốc Sáng tạo, Heritage Co.</p>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ===== TESTIMONIALS ===== -->
-<section class="py-16 lg:py-24 bg-cream" id="testimonials">
-  <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center">
-    <p class="kicker mb-8">Tiếng nói niềm tin</p>
-    <figure>
-      <blockquote class="font-serif italic text-2xl lg:text-3xl leading-relaxed text-ink/90">“Elise không chỉ viết nội dung; cô ấy <span class="font-script not-italic text-clay text-[1.4em] leading-none breathe-script">dệt nên linh hồn</span> của thương hiệu qua từng câu chữ.”</blockquote>
-      <figcaption class="mt-7 text-sm text-stone">— Thea Vũ · Founder, Artisan Bloom</figcaption>
-    </figure>
-    <div class="grid sm:grid-cols-2 gap-10 mt-14 text-left">
-      <figure>
-        <blockquote class="italic text-ink/75 leading-7 text-[15px]">“Cô ấy coi trọng sự thật nguyên bản hơn là những chỉ số ảo — và điều đó thể hiện rõ qua kết quả của chúng tôi.”</blockquote>
-        <figcaption class="mt-3 text-sm text-stone">— Giang Ngô · CEO, Solitude Retreats</figcaption>
-      </figure>
-      <figure>
-        <blockquote class="italic text-ink/75 leading-7 text-[15px]">“Người thấu hiểu sự giao thoa giữa AI và dấu ấn con người — giúp chúng tôi mở rộng toàn cầu mà không mất bản sắc.”</blockquote>
-        <figcaption class="mt-3 text-sm text-stone">— Bình Minh · Giám đốc Sáng tạo, Heritage Co.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
 
 <!-- ===== CONTACT ===== -->
-<section class="py-16 lg:py-24" id="contact">
+<section class="py-20 lg:py-28 bg-white border-t border-line/60" id="contact">
   <div class="max-w-site mx-auto px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-      <div class="lg:pt-2">
-        <p class="kicker mb-4">Liên hệ</p>
-        <h2 class="font-serif text-4xl lg:text-5xl leading-tight mb-5">Bắt đầu một cuộc trò chuyện <em class="text-clay">nghiêm túc</em></h2>
-        <p class="text-ink/80 leading-8 text-[17px] mb-10 max-w-md">Thông tin bạn chia sẻ chỉ dùng để Elise phản hồi và tư vấn cho bạn. Gửi yêu cầu để đặt một buổi trao đổi riêng — bắt đầu từ sự thật của thương hiệu bạn.</p>
-        <ul class="space-y-6">
+      <div class="lg:pt-6">
+        <h2 class="section-title md:text-6xl mb-6">Nói chuyện với Elise</h2>
+        <p class="text-stone text-lg leading-8 mb-11 max-w-md">Gửi vài dòng về thương hiệu của bạn và điều bạn đang vướng. Elise đọc từng yêu cầu và trả lời qua email trong 1–2 ngày làm việc.</p>
+        <ul class="space-y-7">
           <li class="flex items-center gap-5">
-            <span class="w-10 h-10 bg-cream border border-line rounded-lg flex items-center justify-center shrink-0"><svg class="ic text-clay text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2Z"/></svg></span>
-            <a href="tel:+18323775317" class="hover:text-clay transition-colors">+1 (832) 377-5317</a>
+            <span class="w-12 h-12 bg-cream rounded-xl flex items-center justify-center shrink-0"><svg class="ic text-clay text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2Z"/></svg></span>
+            <div>
+              <p class="kicker mb-1">Điện thoại</p>
+              <a href="tel:+18323775317" class="text-lg text-ink hover:text-clay transition-colors">+1 (832) 377-5317</a>
+            </div>
           </li>
           <li class="flex items-center gap-5">
-            <span class="w-10 h-10 bg-cream border border-line rounded-lg flex items-center justify-center shrink-0"><svg class="ic text-clay text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
-            <a href="mailto:elisehanhnguyenus@gmail.com" class="hover:text-clay transition-colors">elisehanhnguyenus@gmail.com</a>
+            <span class="w-12 h-12 bg-cream rounded-xl flex items-center justify-center shrink-0"><svg class="ic text-clay text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <div class="min-w-0">
+              <p class="kicker mb-1">Email</p>
+              <a href="mailto:elisehanhnguyenus@gmail.com" class="text-lg text-ink hover:text-clay transition-colors break-all">elisehanhnguyenus@gmail.com</a>
+            </div>
           </li>
           <li class="flex items-center gap-5">
-            <span class="w-10 h-10 bg-cream border border-line rounded-lg flex items-center justify-center shrink-0"><svg class="ic text-clay text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            <span>Pearland, Texas, USA 77584</span>
+            <span class="w-12 h-12 bg-cream rounded-xl flex items-center justify-center shrink-0"><svg class="ic text-clay text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div>
+              <p class="kicker mb-1">Văn phòng</p>
+              <p class="text-lg text-ink">Pearland, Texas, USA 77584</p>
+            </div>
           </li>
         </ul>
       </div>
 
-      <div class="bg-cream border border-line p-8 md:p-10 rounded-lg">
+      <div class="bg-cream/70 border border-line p-7 md:p-10 rounded-2xl">
         <form id="leadForm" class="space-y-5" novalidate>
           <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
             <label>Website <input id="hpWebsite" name="website" type="text" tabindex="-1" autocomplete="off"/></label>
           </div>
           <div class="grid md:grid-cols-2 gap-5">
             <div>
-              <label for="fullName" class="block font-sans text-xs font-medium text-stone mb-1.5">Họ và tên *</label>
-              <input id="fullName" required class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition" type="text" autocomplete="name"/>
+              <label for="fullName" class="field-label">Họ và tên *</label>
+              <input id="fullName" required class="field" type="text" autocomplete="name"/>
             </div>
             <div>
-              <label for="company" class="block font-sans text-xs font-medium text-stone mb-1.5">Công ty</label>
-              <input id="company" class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition" type="text" autocomplete="organization"/>
+              <label for="company" class="field-label">Công ty</label>
+              <input id="company" class="field" type="text" autocomplete="organization"/>
             </div>
           </div>
           <div class="grid md:grid-cols-2 gap-5">
             <div>
-              <label for="email" class="block font-sans text-xs font-medium text-stone mb-1.5">Email *</label>
-              <input id="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Email dạng ten@domain.com" class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition" type="email" autocomplete="email"/>
+              <label for="email" class="field-label">Email *</label>
+              <input id="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Email dạng ten@domain.com" class="field" type="email" autocomplete="email"/>
             </div>
             <div>
-              <label for="subject" class="block font-sans text-xs font-medium text-stone mb-1.5">Chủ đề</label>
-              <select id="subject" class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition">
+              <label for="subject" class="field-label">Chủ đề</label>
+              <select id="subject" class="field">
                 <option>Strategic Brand Advisory</option>
                 <option>Copywriting & Narrative</option>
                 <option>Publishing & Editorial</option>
@@ -454,27 +542,27 @@
             </div>
           </div>
           <div>
-            <label for="message" class="block font-sans text-xs font-medium text-stone mb-1.5">Nội dung *</label>
-            <textarea id="message" required rows="3" maxlength="5000" class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition resize-none"></textarea>
+            <label for="message" class="field-label">Nội dung *</label>
+            <textarea id="message" required rows="4" maxlength="5000" class="field resize-none" placeholder="Thương hiệu của bạn đang ở đâu và bạn cần gì?"></textarea>
           </div>
           <div class="grid md:grid-cols-2 gap-5">
             <div>
-              <label for="portfolioLink" class="block font-sans text-xs font-medium text-stone mb-1.5">Link tài liệu (tùy chọn)</label>
-              <input id="portfolioLink" type="url" placeholder="Drive / Portfolio…" class="w-full bg-paper border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60 focus:ring-1 focus:ring-clay/30 transition"/>
+              <label for="portfolioLink" class="field-label">Link tài liệu (tùy chọn)</label>
+              <input id="portfolioLink" type="url" placeholder="Drive / Portfolio…" class="field"/>
             </div>
             <div>
-              <span class="block font-sans text-xs font-medium text-stone mb-1.5">Tệp đính kèm (tùy chọn, ≤ 3MB)</span>
-              <label class="relative flex items-center justify-center gap-2 w-full bg-paper border border-dashed border-line rounded-md px-4 py-3 text-sm text-stone cursor-pointer hover:border-clay/60 transition">
+              <span class="field-label">Tệp đính kèm (≤ 3MB)</span>
+              <label class="relative flex items-center justify-center gap-2 w-full bg-paper border border-dashed border-line rounded-xl px-4 py-3 text-[15px] text-stone cursor-pointer hover:border-clay/60 transition">
                 <input id="attachment" type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept=".pdf,.doc,.docx,.jpg,.png"/>
                 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>
                 <span id="fileNameDisplay" class="truncate max-w-[180px]">PDF, DOCX, JPG, PNG</span>
               </label>
             </div>
           </div>
-          <div class="pt-1">
-            <button id="submitBtn" type="submit" class="btn-primary w-full">Gửi yêu cầu tư vấn</button>
+          <div class="pt-2">
+            <button id="submitBtn" type="submit" class="btn-dark w-full">Gửi yêu cầu tư vấn</button>
             <p id="formStatus" class="mt-3 text-sm text-center font-sans" hidden></p>
-            <p class="mt-4 font-sans text-[11px] text-stone text-center">Thông tin của bạn được xử lý theo <a href="/privacy" class="underline hover:text-clay">Chính sách bảo mật</a>.</p>
+            <p class="mt-4 font-sans text-xs text-stone text-center">Thông tin của bạn được xử lý theo <a href="/privacy" class="underline hover:text-clay">Chính sách bảo mật</a>.</p>
           </div>
         </form>
       </div>
@@ -484,65 +572,72 @@
 </main>
 
 <!-- ===== FOOTER ===== -->
-<footer class="bg-espresso text-paper/70 py-14">
+<footer class="bg-sand border-t border-line py-14">
   <div class="max-w-site mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
     <div class="text-center md:text-left">
-      <p class="font-script text-4xl text-paper/90 mb-2">Elise Hạnh Nguyễn</p>
-      <p class="font-sans text-[11px] tracking-widest uppercase text-paper/40">© <span id="year">2026</span> · Built to last.</p>
+      <div class="flex items-center gap-3 mb-3 justify-center md:justify-start">
+        <img src="/assets/images/opt/logo.png" alt="" class="h-10 w-10 object-contain" width="40" height="40" loading="lazy"/>
+        <span class="font-serif italic text-lg text-bronze">Elise H. Nguyễn</span>
+      </div>
+      <p class="font-sans text-[11px] tracking-[0.18em] uppercase text-stone/75">© <span id="year">2026</span> Elise H. Nguyễn. Built to last.</p>
     </div>
-    <nav class="flex flex-wrap justify-center gap-x-7 gap-y-3 font-sans text-sm" aria-label="Liên kết footer">
-      <a class="hover:text-paper transition-colors" href="/privacy">Chính sách bảo mật</a>
-      <a class="hover:text-paper transition-colors" href="https://www.linkedin.com/in/elisehanhnguyen/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="hover:text-paper transition-colors" href="https://www.facebook.com/nudoanhnhanelise" target="_blank" rel="noopener">Facebook</a>
-      <a class="hover:text-paper transition-colors" href="https://www.instagram.com/elise.hanhnguyen/" target="_blank" rel="noopener">Instagram</a>
+    <nav class="flex flex-wrap justify-center gap-x-8 gap-y-3" aria-label="Liên kết footer">
+      <a class="nav-link !text-xs" href="/tin-tuc/">Tin tức</a>
+      <a class="nav-link !text-xs" href="/privacy">Chính sách bảo mật</a>
+      <a class="nav-link !text-xs" href="https://www.linkedin.com/in/elisehanhnguyen/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="nav-link !text-xs" href="https://www.facebook.com/nudoanhnhanelise" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="nav-link !text-xs" href="https://www.instagram.com/elise.hanhnguyen/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </nav>
+    <a class="w-11 h-11 rounded-full border border-stone/25 flex items-center justify-center text-stone hover:text-clay hover:border-clay/50 transition-colors" href="mailto:elisehanhnguyenus@gmail.com" aria-label="Gửi email cho Elise">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+    </a>
   </div>
 </footer>
 
 <!-- ===== CHATBOT ===== -->
-<div id="chatbot-container" class="fixed bottom-6 right-6 z-[9999] flex flex-col items-end">
-  <div id="chat-window" class="hidden w-[380px] max-w-[90vw] mb-4 bg-paper rounded-xl shadow-2xl border border-line flex-col overflow-hidden h-[600px] max-h-[85vh] relative font-sans">
-    <div class="bg-clay text-paper p-5 flex justify-between items-center">
+<div id="chatbot-container" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[9999] flex flex-col items-end">
+  <div id="chat-window" class="hidden w-[380px] max-w-[92vw] mb-4 bg-paper rounded-2xl shadow-2xl border border-line flex-col overflow-hidden h-[600px] max-h-[80vh] relative font-sans">
+    <div class="bg-clay text-white p-5 flex justify-between items-center">
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 bg-paper/20 rounded-full flex items-center justify-center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+        <div class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
         <div>
-          <span class="font-serif font-semibold text-sm block">Kat — Concierge Advisor</span>
-          <p class="text-[10px] text-paper/70 uppercase tracking-widest">Phòng làm việc của Elise</p>
+          <span class="font-serif font-bold text-sm tracking-wide block">Kat — Concierge Advisor</span>
+          <p class="text-[10px] text-white/75 uppercase tracking-widest font-semibold">Phòng làm việc của Elise</p>
         </div>
       </div>
-      <button id="close-chat" aria-label="Đóng chat"><svg class="ic text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button id="close-chat" aria-label="Đóng chat" class="p-1 -mr-1"><svg class="ic text-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
 
-    <div id="chat-gate" class="absolute inset-x-0 bottom-0 top-[72px] bg-paper z-[100] flex-col items-center justify-center p-8 text-center hidden">
-      <div class="w-14 h-14 bg-clay/10 rounded-xl flex items-center justify-center mb-6 mx-auto"><svg class="ic text-clay text-2xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg></div>
-      <h3 class="font-serif font-semibold text-xl mb-2">Chào bạn!</h3>
-      <p class="text-xs text-stone mb-7 leading-relaxed">Để Kat hỗ trợ bạn tốt nhất, bạn vui lòng để lại thông tin liên hệ nhé.</p>
+    <div id="chat-gate" class="absolute inset-x-0 bottom-0 top-[76px] bg-white z-[100] flex-col items-center justify-center p-8 text-center hidden">
+      <div class="w-16 h-16 bg-clay/10 rounded-2xl flex items-center justify-center mb-6 mx-auto"><svg class="ic text-clay text-3xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg></div>
+      <h3 class="font-serif font-bold text-xl mb-2">Chào bạn!</h3>
+      <p class="text-[13px] text-stone mb-7 leading-relaxed px-2">Để Kat hỗ trợ bạn tốt nhất, bạn vui lòng để lại thông tin liên hệ nhé.</p>
       <form id="gate-form" class="w-full space-y-3">
-        <input type="text" id="gate-name" placeholder="Họ và tên" class="w-full bg-cream border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60" required/>
-        <input type="email" id="gate-email" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Email dạng ten@domain.com" placeholder="Địa chỉ email" class="w-full bg-cream border border-line rounded-md px-4 py-3 text-sm focus:outline-none focus:border-clay/60" required/>
-        <button type="submit" class="btn-primary w-full !py-3 text-xs">Bắt đầu trò chuyện cùng Kat</button>
+        <input type="text" id="gate-name" placeholder="Họ và tên của bạn" class="field !py-3" required/>
+        <input type="email" id="gate-email" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Email dạng ten@domain.com" placeholder="Địa chỉ email" class="field !py-3" required/>
+        <button type="submit" class="btn-primary w-full !py-3.5 !text-xs !mt-5">Bắt đầu hội thoại cùng Kat</button>
       </form>
-      <p class="text-[10px] text-stone/70 mt-5">Thông tin của bạn được xử lý theo <a href="/privacy" class="underline">Chính sách bảo mật</a>.</p>
+      <p class="text-[11px] text-stone/80 mt-6">Thông tin của bạn được xử lý theo <a href="/privacy" class="underline">Chính sách bảo mật</a>.</p>
     </div>
 
-    <div id="chat-messages" class="flex-1 p-5 overflow-y-auto overflow-x-hidden flex flex-col bg-cream/60 text-sm scroll-smooth no-scrollbar min-h-0"></div>
+    <div id="chat-messages" class="flex-1 p-5 overflow-y-auto overflow-x-hidden flex flex-col bg-paper text-sm scroll-smooth no-scrollbar min-h-0"></div>
 
-    <div class="px-4 py-3 bg-paper border-t border-line flex gap-3">
-      <button type="button" data-chat-action="calendar" class="flex-1 border border-clay/30 text-clay px-4 py-2.5 rounded-md text-[11px] font-semibold uppercase tracking-wider hover:bg-clay/5 transition flex items-center justify-center gap-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Gửi yêu cầu</button>
-      <button type="button" data-chat-action="services" class="flex-1 border border-line text-ink/70 px-4 py-2.5 rounded-md text-[11px] font-semibold uppercase tracking-wider hover:bg-cream transition flex items-center justify-center gap-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Dịch vụ</button>
+    <div class="px-4 py-3 bg-white border-t border-line flex gap-3">
+      <button type="button" data-chat-action="calendar" class="flex-1 bg-clay/5 border border-clay/25 text-clay px-4 py-3 rounded-xl text-[11px] font-semibold uppercase tracking-widest hover:bg-clay/10 transition flex items-center justify-center gap-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Đặt lịch</button>
+      <button type="button" data-chat-action="services" class="flex-1 bg-sand/70 border border-line text-ink px-4 py-3 rounded-xl text-[11px] font-semibold uppercase tracking-widest hover:bg-sand transition flex items-center justify-center gap-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Dịch vụ</button>
     </div>
 
-    <div class="p-4 bg-paper border-t border-line">
+    <div class="p-4 bg-white border-t border-line">
       <form id="chat-form" class="flex gap-2">
-        <input id="chat-input" type="text" placeholder="Gửi câu hỏi cho Elise…" maxlength="1500" class="flex-1 bg-cream border border-line rounded-md px-4 py-3 focus:outline-none focus:border-clay/60 text-sm" required/>
-        <button type="submit" id="chat-submit" aria-label="Gửi" class="shrink-0 bg-clay text-paper w-12 h-12 rounded-md hover:bg-clay-deep flex items-center justify-center transition"><svg class="ic text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+        <input id="chat-input" type="text" placeholder="Gửi câu hỏi cho Elise…" maxlength="1500" class="field flex-1 !py-3" required/>
+        <button type="submit" id="chat-submit" aria-label="Gửi" class="shrink-0 bg-clay text-white w-12 h-12 rounded-xl hover:bg-clay-deep flex items-center justify-center transition shadow-md disabled:opacity-60"><svg class="ic text-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
       </form>
     </div>
   </div>
 
-  <button id="chat-toggle" aria-label="Mở chat với Kat" class="w-14 h-14 bg-clay text-paper rounded-xl shadow-xl flex items-center justify-center hover:bg-clay-deep transition">
-    <svg id="chat-icon-open" class="ic text-2xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
-    <svg id="chat-icon-close" class="ic text-2xl" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  <button id="chat-toggle" aria-label="Mở chat với Kat" class="w-16 h-16 bg-clay text-white rounded-2xl shadow-2xl border-2 border-white/20 flex items-center justify-center hover:bg-clay-deep transition">
+    <svg id="chat-icon-open" class="ic text-[1.7rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>
+    <svg id="chat-icon-close" class="ic text-[1.7rem]" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </button>
 </div>
 
