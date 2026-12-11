@@ -1,10 +1,9 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { isAllowedOrigin, rateLimiter, firstForwardedIp } from './_guard.js';
 
-export const config = {
-  runtime: 'edge',
-};
-
+// Hàm này chạy trên Node.js runtime của Vercel (kiểu "fetch" chuẩn web, xem cuối file), KHÔNG phải Edge:
+// thư viện @anthropic-ai/sdk kéo theo @opentelemetry/api, và Vercel từ chối đóng gói gói đó cho Edge Function.
+//
 // Kat gọi thẳng Claude (Anthropic) bằng tài khoản Claude Console riêng của Elise — từ 11/12/2026
 // không còn đi qua máy chủ trung gian nào.
 //
@@ -30,9 +29,16 @@ const REFUSAL_REPLY = 'Kat xin phép không trả lời nội dung này. Nếu B
 
 const json = (obj, status) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
 
-export default async function handler(req) {
+// Host của chính trang: lấy từ header Host; nếu runtime không chuyển header này thì lấy từ URL của request.
+function requestHost(req) {
+  const fromHeader = req.headers.get('host');
+  if (fromHeader) return fromHeader;
+  try { return new URL(req.url).host; } catch { return ''; }
+}
+
+async function handler(req) {
   if (req.method !== 'POST') return json({ message: 'Method not allowed' }, 405);
-  if (!isAllowedOrigin(req.headers.get('host'), req.headers.get('origin') || req.headers.get('referer'))) {
+  if (!isAllowedOrigin(requestHost(req), req.headers.get('origin') || req.headers.get('referer'))) {
     return json({ error: 'Forbidden' }, 403);
   }
 
@@ -211,3 +217,6 @@ LỜI KẾT THÚC PHIÊN (khi khách nói "cảm ơn", "tạm biệt" hoặc kh�
     return json({ message: 'Internal Error' }, 500);
   }
 }
+
+// Kiểu "fetch" chuẩn web của Vercel Functions (Node.js runtime): nhận Request, trả Response, có stream.
+export default { fetch: handler };

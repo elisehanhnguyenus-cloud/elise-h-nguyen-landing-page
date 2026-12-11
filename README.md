@@ -9,7 +9,7 @@ index.html            Trang chủ
 work/*.html           5 case study (Emperor Cruises, Lux Cruises Group, Diamond Bay, Lazada, Selly)
 blog/*.html           Tạp chí (3 bài + trang danh sách)
 privacy.html          Chính sách bảo mật
-api/chat.js           Backend chatbot Kat (Edge function)
+api/chat.js           Backend chatbot Kat (Vercel Function, Node.js, gọi Claude)
 api/leads.js          Backend lead → Notion + Vercel Blob
 api/sheet.js          Chuyển lead sang Google Sheets (Apps Script)
 api/_guard.js         Kiểm tra nguồn + giới hạn tần suất dùng chung
