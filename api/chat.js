@@ -29,6 +29,14 @@ const REFUSAL_REPLY = 'Kat xin phép không trả lời nội dung này. Nếu B
 
 const json = (obj, status) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
 
+// Mô tả HÌNH DẠNG của khoá để ghi nhật ký khi Claude từ chối — không bao giờ ghi ký tự nào của khoá
+// ngoài tiền tố công khai mà mọi khoá cùng loại đều có.
+function keyShape(key) {
+  const k = String(key || '');
+  const loai = ['sk-ant-api', 'sk-ant-oat', 'sk-ant-admin', 'sk-ant-', 'sk-'].find((p) => k.trim().startsWith(p)) || 'không phải dạng sk-';
+  return `[dạng khoá: ${loai} · dài ${k.length} ký tự · khoảng trắng/xuống dòng: ${/\s/.test(k) ? 'CÓ' : 'không'} · dấu nháy: ${/["'`]/.test(k) ? 'CÓ' : 'không'}]`;
+}
+
 // Host của chính trang: lấy từ header Host; nếu runtime không chuyển header này thì lấy từ URL của request.
 function requestHost(req) {
   const fromHeader = req.headers.get('host');
@@ -140,7 +148,7 @@ LỜI KẾT THÚC PHIÊN (khi khách nói "cảm ơn", "tạm biệt" hoặc kh�
     } catch (err) {
       if (upstream.signal.aborted) return json({ error: 'Client closed' }, 499);
       if (err instanceof Anthropic.AuthenticationError) {
-        console.error('Claude từ chối khoá (401): kiểm tra ANTHROPIC_API_KEY trên Vercel.');
+        console.error('Claude từ chối khoá (401): kiểm tra ANTHROPIC_API_KEY trên Vercel.', err.message, keyShape(process.env.ANTHROPIC_API_KEY));
       } else if (err instanceof Anthropic.PermissionDeniedError) {
         console.error('Khoá Claude không được dùng model này (403):', err.message);
       } else if (err instanceof Anthropic.RateLimitError) {
